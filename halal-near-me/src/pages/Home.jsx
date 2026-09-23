@@ -4,6 +4,8 @@ function Home(){
 
     // lets put some states:
     const [location, setLocation] = useState(null);
+    const [restaurants, setRestaurants] = useState([]);
+    const [searchLoading, setSearchLoading] = useState(false);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(true);
 
@@ -30,13 +32,58 @@ function Home(){
         )
     }, [])
 
+    // now we are going to look out for restaurants:
+    useEffect(() => {
+        if(!location) return;
+
+        // lets fetch restaurants now:
+        const fetchRestaurants = async() => {
+            setSearchLoading(true);
+
+            try {
+                // fetch url
+                // add this BEFORE the fetch:
+                console.log('API Key:', import.meta.env.VITE_FOURSQUARE_API_KEY)
+                const res = await fetch(
+                    `http://localhost:3000/api/restaurants?lat=${location.lat}&lng=${location.lng}`
+                )
+
+
+                console.log('Response Status:', res.status)
+
+                const data = await res.json();
+                console.log('Data Recieved:', data)
+                setRestaurants(data.results)
+                setSearchLoading(false)
+            } catch(error){
+                console.log('Error:', error)
+                setError('Failed to fetch restaurants!')
+                setSearchLoading(false)
+            }
+        }
+        fetchRestaurants()
+    // this would run when location changes:
+    }, [location])
+
     if(loading) return <p>Getting your Location... 📍</p>
     if(error) return <p style={{ color: 'red' }} >{error}</p>
 
     return(
         <div>
             <h1>HalalNearMe 🌙</h1>
-            <p>📍 Location found!</p>
+            <p>📍 Southampton, UK!</p>
+
+            {searchLoading && <p>Searching for halal restaurants... 🔍</p>}
+
+            {!searchLoading && restaurants.length === 0 && (<p>No halal restaurants found nearby!</p>)}
+
+            {restaurants.map(restaurant => (
+                <div key={restaurant.fsq_id}>
+                    <h3>{restaurant.name}</h3>
+                    <p>{restaurant.location?.formatted_address || 'Address not available'}</p>
+                    <p>Distance: {restaurant.distance}m away</p>
+                </div>
+            ))}
             <p>Lat: {location.lat}</p>
             <p>Lng: {location.lng}</p>
         </div>
