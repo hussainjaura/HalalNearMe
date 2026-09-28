@@ -1,16 +1,11 @@
 import { useState, useEffect } from "react"
+import { useApp } from "../context/AppContext";
 import LocationPrompt from "../components/LocationPrompt";
 
 function Home(){
 
     // lets put some states:
-    // if location is not there pass null if there then makes it easier for browser to remember that user location is already set
-    // without worrying about re renders:
-    const [location, setLocation] = useState(() => {
-        const saved = localStorage.getItem('userLocation')
-        return saved ? JSON.parse(saved) : null
-    })
-    const [locationRequested, setLocationRequested] = useState(false);
+    const {location, setLocation, locationRequested, setLocationRequested} = useApp();
     const [restaurants, setRestaurants] = useState([]);
     const [searchLoading, setSearchLoading] = useState(false);
     const [error, setError] = useState('');
