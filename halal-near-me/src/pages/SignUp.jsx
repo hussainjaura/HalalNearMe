@@ -65,23 +65,11 @@ function SignUp(){
       navigate('/')
 
 
-    } catch {
+    } catch(err){
       console.log('Error:', err)
       setError('Something went wrong!')
       setLoading(false)
     }
-
-    // if everything is good then just:
-    console.log('fullName:',fullName);
-    console.log('Email:',email);
-    console.log('password:',password);
-    console.log('confirmPassword:',confirmPassword);
-    setError('');
-    setSuccessMessage('Account created successfully!');
-    setFullName('');
-    setEmail('');
-    setPassword('');
-    setConfirmPassword('');
 
   }
   return(

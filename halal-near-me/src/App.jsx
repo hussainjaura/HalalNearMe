@@ -1,6 +1,4 @@
-import {BrowserRouter, Routes, Route} from 'react-router-dom'
-import { Link } from 'react-router-dom'
-import { useNavigate } from 'react-router-dom'
+import {BrowserRouter, Routes, Route, Link, useNavigate} from 'react-router-dom'
 import { useApp } from './context/AppContext'
 import Home from './pages/Home'
 import Saved from './pages/Saved'
@@ -28,7 +26,7 @@ function Navigation(){
       <Link to="/about">About</Link>
       {isAuthenticated ? (
         <>
-        <span>Hello {user?.fullname}!</span>
+        <span>Hello {user?.fullName}!</span>
         <Link to='/saved'>Saved</Link>
         <button onClick={handleLogout} >Signout</button>
         </>

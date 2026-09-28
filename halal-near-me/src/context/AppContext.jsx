@@ -6,8 +6,13 @@ const AppContext = createContext()
 // to create the provider:
 export function AppProvider({children}){
     const [location, setLocation] = useState(() => {
-        const saved = localStorage.getItem('userLocation')
-        return saved ? JSON.parse(saved) : null
+        try {
+            const saved = localStorage.getItem('userLocation')
+            return saved ? JSON.parse(saved) : null
+        } catch {
+            localStorage.removeItem('userLocation')
+            return null
+        }
     })
 
     const [locationRequested, setLocationRequested] = useState(false);
@@ -15,8 +20,13 @@ export function AppProvider({children}){
     // now we need to have usestates for tokens and our users from the auth.js:
     // and we would probably save them in local storage as well:
     const [user, setUser] = useState(() => {
-        const saved = localStorage.getItem('user')
-        return saved ? JSON.parse(saved) : null
+        try {
+            const saved = localStorage.getItem('user')
+            return saved ? JSON.parse(saved) : null
+        } catch {
+            localStorage.removeItem('user')
+            return null
+        }
     })
 
     const [token, setToken] = useState(() => {
