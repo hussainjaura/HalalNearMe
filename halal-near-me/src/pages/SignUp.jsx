@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { useApp } from "../context/AppContext";
+import { useNavigate } from "react-router-dom";
 
 function SignUp(){
 
@@ -8,9 +10,14 @@ function SignUp(){
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+  const [loading, setLoading] = useState(false)
+
+  // passed as a child:
+  const { login } = useApp()
+  const navigate = useNavigate()
 
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     // basics checks for our fullname setFullName etc:
@@ -29,6 +36,39 @@ function SignUp(){
     if(password !== confirmPassword){
         setError('Passwords do not match! Please try again.')
         return
+    }
+
+    setLoading(true)
+
+    try{
+      const res = await fetch('http://localhost:3000/auth/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ fullName, email, password })
+      })
+
+
+      const data = await res.json();
+      console.log('data recieved for Register:', data)
+
+      if(data.error){
+        setError(data.error)
+        setLoading(false)
+        return
+      }
+
+      login(data.user, data.token)
+
+      // redirect to the home page:
+      navigate('/')
+
+
+    } catch {
+      console.log('Error:', err)
+      setError('Something went wrong!')
+      setLoading(false)
     }
 
     // if everything is good then just:
@@ -72,7 +112,9 @@ function SignUp(){
         </input>
         {error && <p style={{color: 'red'}}>{error}</p>}
         {successMessage && <p style={{color: 'green'}}>{successMessage}</p>}
-        <button type="submit">Register</button>
+        <button type="submit" disabled={loading}>
+              {loading ? 'Creating account...' : 'Sign Up'}
+        </button>
     </form>
   )
 

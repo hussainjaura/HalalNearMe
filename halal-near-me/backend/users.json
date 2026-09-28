@@ -4,5 +4,11 @@
     "fullName": "Test User",
     "email": "test@test.com",
     "password": "$2b$10$XG76.tHhbjrVTj543W4gKOO2Mk0xZg5uz/yA5/K931dDMyNGOLTN."
+  },
+  {
+    "id": "1790593961872",
+    "fullName": "Hussain Jaura",
+    "email": "hussainjaura7@gmail.com",
+    "password": "$2b$10$udbNeQss9.5b3Xj6ly8sge/lIua0.Mk0ACB7cY6by7Z0893uShGT."
   }
 ]

@@ -1,5 +1,7 @@
 import {BrowserRouter, Routes, Route} from 'react-router-dom'
 import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { useApp } from './context/AppContext'
 import Home from './pages/Home'
 import Saved from './pages/Saved'
 import About from './pages/About'
@@ -7,13 +9,35 @@ import SignIn from './pages/SignIn'
 import SignUp from './pages/SignUp'
 
 function Navigation(){
+
+  const { isAuthenticated, logout, user } = useApp()
+  const navigate = useNavigate()
+
+  const handleLogout =() => {
+    // this would clear the tokens from the appcontext:
+    logout()
+    // navigate to home page as you are logged out:
+    navigate('/')
+  }
+
+  // now we need to have a functionality where if user is authenticated then we have to show the user:
+  // signIN and Hello username: 
   return (
     <nav>
       <Link to="/">Home</Link>
       <Link to="/about">About</Link>
-      <Link to="/signin">Sign IN</Link>
-      <Link to="/signup">Sign Up</Link>
-      <Link to="/saved">Saved</Link>
+      {isAuthenticated ? (
+        <>
+        <span>Hello {user?.fullname}!</span>
+        <Link to='/saved'>Saved</Link>
+        <button onClick={handleLogout} >Signout</button>
+        </>
+      ) : (
+        <>
+        <Link to="/signin">Sign In</Link>
+        <Link to="/signup">Sign Up</Link>
+        </>
+      ) }
     </nav>
   )
 }
