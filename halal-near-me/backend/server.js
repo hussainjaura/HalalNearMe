@@ -1,11 +1,12 @@
 import authRoles from './auth.js'
 import express from 'express'
 import cors from 'cors'
+// no env are being imported yet!
+import pool from './db.js'
 import dotenv from 'dotenv'
-
+// dotenv.config()
 
 const app = express();
-dotenv.config()
 
 
 // this wll allow React app to talk to this server and we can use foursqaure api now:
