@@ -5,7 +5,7 @@ import LocationPrompt from "../components/LocationPrompt";
 function Home(){
 
     // lets put some states:
-    const {location, setLocation, locationRequested, setLocationRequested} = useApp();
+    const {location, setLocation, locationRequested, setLocationRequested, authFetch, isAuthenticated} = useApp();
     const [restaurants, setRestaurants] = useState([]);
     const [searchLoading, setSearchLoading] = useState(false);
     const [error, setError] = useState('');
@@ -93,24 +93,41 @@ function Home(){
 
 
     // now we will toggle the saved restaurant:
-    const toggleSave = (restaurant) => {
-        // some here would give either true or false to isAlreadySaved:
-        const isAlreadySaved = saved.some(r => r.fsq_place_id === restaurant.fsq_place_id);
-
-        // checks if already been saved or not:
+    const toggleSave = async (restaurant) => {  // ← add async!
+    if(!isAuthenticated){
+        // not logged in → save to localStorage
+        const isAlreadySaved = saved.some(r => r.fsq_place_id === restaurant.fsq_place_id)
         if(isAlreadySaved) {
             setSaved(saved.filter(r => r.fsq_place_id !== restaurant.fsq_place_id))
         } else {
             setSaved([...saved, restaurant])
         }
-    }
+        return  // ← return is INSIDE the if!
+        }
 
-    // now we will focus on building toggle unsave the restaurant:
-    const toggleUnSave = (restaurant) => {
-        const updated = saved.filter(r => r.fsq_place_id !== restaurant.fsq_place_id)
+        // logged in → save to database!
+        const isAlreadySaved = saved.some(r => r.fsq_place_id === restaurant.fsq_place_id)
 
-        setSaved(updated)
-        localStorage.setItem('savedRestaurants', JSON.stringify(updated));
+        if(isAlreadySaved) {
+            // delete from database:
+            await authFetch(`http://localhost:3000/saved/${restaurant.fsq_place_id}`, {
+                method: 'DELETE'
+            })
+            setSaved(saved.filter(r => r.fsq_place_id !== restaurant.fsq_place_id))
+        } else {
+            // save to database:
+            await authFetch('http://localhost:3000/saved', {
+                method: 'POST',
+                body: JSON.stringify({
+                    fsq_place_id: restaurant.fsq_place_id,
+                    name: restaurant.name,
+                    address: restaurant.location?.address,
+                    phone: restaurant.tel,
+                    distance: restaurant.distance
+                })
+            })
+            setSaved([...saved, restaurant])
+        }
     }
 
     // to check if a restaurant is saved or not:
@@ -143,7 +160,7 @@ function Home(){
                         <p>📍 {restaurant.location?.address || 'Address not available'}</p>
                         <p>🚶 {restaurant.distance}m away</p>
                         {restaurant.tel && <p>📞 {restaurant.tel}</p>}
-                        <button onClick={() => isSaved(restaurant) ? toggleUnSave(restaurant) : toggleSave(restaurant)}>
+                        <button onClick={() => toggleSave(restaurant)}>
                             {isSaved(restaurant) ? '❤️ Saved' : '🤍 Save'}
                         </button>
                     </div>

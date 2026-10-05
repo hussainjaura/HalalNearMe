@@ -3,6 +3,7 @@ import { createContext, useContext, useState } from "react";
 // to create the context:
 const AppContext = createContext()
 
+
 // to create the provider:
 export function AppProvider({children}){
     const [location, setLocation] = useState(() => {
@@ -51,10 +52,23 @@ export function AppProvider({children}){
     // converts to boolean and will give false if undefined or null:
     const isAuthenticated = !!token
 
+    // helper function to make the authenticated requests:
+    // url would be the web address and options would be whats gonna happen like method: POST etc:
+    const authFetch = async(url, options = {}) => {
+        return fetch(url, {
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization' : `Bearer ${token}`,
+                ...options.headers
+            }
+        })
+    }
+
     return(
         <AppContext.Provider value={{
             location, setLocation, locationRequested, setLocationRequested
-            , login, logout, user, token, isAuthenticated
+            , login, logout, user, token, isAuthenticated, authFetch
         }}
          >{children}</AppContext.Provider>
     )

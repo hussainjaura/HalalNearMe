@@ -53,6 +53,9 @@ router.post('/register', async (req, res) => {
             { expiresIn: '7d' }
         )
 
+        // only for developement purposes:
+        console.log('Token Recieved:', token)
+
         res.status(201).json({
             message: 'Account created successfully!',
             token,
@@ -103,6 +106,9 @@ router.post('/signin', async (req, res) => {
             process.env.JWT_SECRET,
             { expiresIn: '7d' }
         )
+
+        // only for developement purposes:
+        console.log('Token Recieved:', token)
 
         res.json({
             message: 'Signed in successfully!',
