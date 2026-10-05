@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 
 // to create the context:
 const AppContext = createContext()
@@ -6,6 +6,7 @@ const AppContext = createContext()
 
 // to create the provider:
 export function AppProvider({children}){
+
     const [location, setLocation] = useState(() => {
         try {
             const saved = localStorage.getItem('userLocation')
@@ -65,10 +66,38 @@ export function AppProvider({children}){
         })
     }
 
+    // I am having this in appContext so I can globally use these and they perisist over different pages:
+    const [saved, setSaved] = useState([])
+
+    // fetch saved restaurants when user logs in:
+    useEffect(() => {
+        if (!token) {
+            // clears all when log out
+            setSaved([])
+            return
+        }
+
+        const fetchSaved = async () => {
+            try {
+                const res = await fetch('http://localhost:3000/saved', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                })
+                const data = await res.json()
+                setSaved(data.restaurants || [])
+            } catch(err) {
+                console.log('Error fetching saved:', err)
+            }
+        }
+
+        fetchSaved()
+    }, [token])
+
     return(
         <AppContext.Provider value={{
             location, setLocation, locationRequested, setLocationRequested
-            , login, logout, user, token, isAuthenticated, authFetch
+            , login, logout, user, token, isAuthenticated, authFetch, saved, setSaved
         }}
          >{children}</AppContext.Provider>
     )

@@ -20,9 +20,9 @@ router.get('/', authMiddleware, async(req,res) => {
     }
 })
 
-// psot request to save the restaurants to the database:
+// post request to save the restaurants to the database:
 router.post('/', authMiddleware, async (req,res) => {
-    const { fsq_place_id, name, address, phone, distance } = req.body
+    const { fsq_place_id, name, address, postcode, locality, phone, distance } = req.body
     try {
         // check if its already saved:
         const existing = await pool.query(
@@ -35,8 +35,8 @@ router.post('/', authMiddleware, async (req,res) => {
 
         // save to database if not exist:
         const result = await pool.query(
-            'INSERT INTO saved_restaurants (user_id, fsq_place_id, name, address, phone, distance) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *',
-            [req.user.userId, fsq_place_id, name, address, phone, distance]
+            'INSERT INTO saved_restaurants (user_id, fsq_place_id, name, address, postcode, locality, phone, distance) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *',
+            [req.user.userId, fsq_place_id, name, address, postcode, locality, phone, distance]
         )
 
         res.status(201).json({ restaurant: result.rows[0] })

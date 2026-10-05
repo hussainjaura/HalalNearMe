@@ -5,21 +5,12 @@ import LocationPrompt from "../components/LocationPrompt";
 function Home(){
 
     // lets put some states:
-    const {location, setLocation, locationRequested, setLocationRequested, authFetch, isAuthenticated} = useApp();
+    const {location, setLocation, locationRequested, setLocationRequested, authFetch, isAuthenticated, saved, setSaved} = useApp();
     const [restaurants, setRestaurants] = useState([]);
     const [searchLoading, setSearchLoading] = useState(false);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(true);
-    // for saving restaurants to the saved tab:
-    const [saved, setSaved] = useState(() => {
-        const savedData = localStorage.getItem('savedRestaurants');
-        return savedData ? JSON.parse(savedData) : []
-    })
 
-    // to save to local storage for a restaurant:
-    useEffect(() => {
-        localStorage.setItem('savedRestaurants', JSON.stringify(saved))
-    }, [saved])
 
     // to save locationRequested for page changing through different pages it persists:
     useEffect(() => {
@@ -69,11 +60,10 @@ function Home(){
             try {
                 // fetch url
                 // add this BEFORE the fetch:
-                console.log('API Key:', import.meta.env.VITE_FOURSQUARE_API_KEY)
+                // console.log('API Key:', import.meta.env.VITE_FOURSQUARE_API_KEY)
                 const res = await fetch(
                     `http://localhost:3000/api/restaurants?lat=${location.lat}&lng=${location.lng}`
                 )
-
 
                 console.log('Response Status:', res.status)
 
@@ -93,16 +83,10 @@ function Home(){
 
 
     // now we will toggle the saved restaurant:
-    const toggleSave = async (restaurant) => {  // ← add async!
-    if(!isAuthenticated){
-        // not logged in → save to localStorage
-        const isAlreadySaved = saved.some(r => r.fsq_place_id === restaurant.fsq_place_id)
-        if(isAlreadySaved) {
-            setSaved(saved.filter(r => r.fsq_place_id !== restaurant.fsq_place_id))
-        } else {
-            setSaved([...saved, restaurant])
-        }
-        return  // ← return is INSIDE the if!
+    const toggleSave = async (restaurant) => {
+        if(!isAuthenticated){
+            alert('Please sign in to save restaurants!')
+            return
         }
 
         // logged in → save to database!
@@ -122,6 +106,8 @@ function Home(){
                     fsq_place_id: restaurant.fsq_place_id,
                     name: restaurant.name,
                     address: restaurant.location?.address,
+                    postcode: restaurant.location?.postcode,
+                    locality: restaurant.localion?.locality,
                     phone: restaurant.tel,
                     distance: restaurant.distance
                 })
@@ -158,6 +144,8 @@ function Home(){
                     <div key={restaurant.fsq_place_id}>
                         <h3>{restaurant.name}</h3>
                         <p>📍 {restaurant.location?.address || 'Address not available'}</p>
+                        <p>📍 {restaurant.location?.postcode || 'Postcode not available'}</p>
+                        <p>📍 {restaurant.location?.locality || 'Locality not available'}</p>
                         <p>🚶 {restaurant.distance}m away</p>
                         {restaurant.tel && <p>📞 {restaurant.tel}</p>}
                         <button onClick={() => toggleSave(restaurant)}>
