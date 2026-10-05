@@ -106,8 +106,8 @@ function Home(){
                     fsq_place_id: restaurant.fsq_place_id,
                     name: restaurant.name,
                     address: restaurant.location?.address,
-                    postcode: restaurant.location?.postcode,
-                    locality: restaurant.localion?.locality,
+                    postcode: restaurant.location?.postcode || null,
+                    locality: restaurant.location?.locality || null,
                     phone: restaurant.tel,
                     distance: restaurant.distance
                 })

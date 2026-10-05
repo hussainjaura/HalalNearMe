@@ -53,10 +53,10 @@ function Saved() {
             {saved.map(restaurant => (
                 <div key={restaurant.fsq_place_id}>
                     <h3>{restaurant.name}</h3>
-                    <p>📍 {restaurant.location?.address || 'Address not available'}</p>
-                    <p>📍 {restaurant.location?.postcode || 'Postcode not available'}</p>
-                    <p>📍 {restaurant.location?.locality || 'Locality not available'}</p>
-                    {restaurant.tel && <p>📞 {restaurant.tel}</p>}
+                    <p>📍 {restaurant.address || 'Address not available'}</p>
+                    <p>📍 {restaurant.postcode || 'Postcode not available'}</p>
+                    <p>📍 {restaurant.locality || 'Locality not available'}</p>
+                    {restaurant.phone && <p>📞 {restaurant.phone}</p>}
                     <button onClick={() => removeRestaurant(restaurant.fsq_place_id)} >❤️ Remove</button>
                 </div>
             ))}
