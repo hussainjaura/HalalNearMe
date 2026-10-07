@@ -12,7 +12,6 @@ function Home(){
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [searchCity, setSearchCity] = useState('');
 
 
     // to save locationRequested for page changing through different pages it persists:
@@ -126,10 +125,28 @@ function Home(){
 
     const handleCitySelect = async (cityName) => {
 
+        // so what is happening is that when the user sets the location then it sets the cityName to that city
+        // rather than reseting the city:
+
         if (cityName === 'current') {
+            setLocation(null)
             // let it trigger the browser location again
-            setLocationRequested(true)
+            setLocationRequested(false)
             setIsModalOpen(false)
+
+            // then get real location directly:
+            navigator.geolocation.getCurrentPosition(
+            (position) => {
+                setLocation({
+                    lat: position.coords.latitude,
+                    lng: position.coords.longitude
+                })
+            },
+            (err) => {
+                alert('Please allow location access!')
+
+            }
+            )
             return
         }
 
@@ -149,6 +166,8 @@ function Home(){
             setLocation({ lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) })
             // close the modal:
             setIsModalOpen(false)
+            // send the restaurants to setRestaurants useState and then  display them on div:
+            setRestaurants(data.results || [])
 
         } catch(err) {
             console.log('Error:', err)
@@ -178,7 +197,22 @@ function Home(){
 
 
         {/* now we need to implement where when we click the city the results are being displayed on UI */}
-
+        {/* we need to map through the data and display it the same way we do it with the restaurants down below: */}
+        <div>
+            {restaurants.map(restaurant => (
+                    <div key={restaurant.fsq_place_id}>
+                        <h3>{restaurant.name}</h3>
+                        <p>📍 {restaurant.location?.address || 'Address not available'}</p>
+                        <p>📍 {restaurant.location?.postcode || 'Postcode not available'}</p>
+                        <p>📍 {restaurant.location?.locality || 'Locality not available'}</p>
+                        <p>🚶 {restaurant.distance}m away</p>
+                        {restaurant.tel && <p>📞 {restaurant.tel}</p>}
+                        <button onClick={() => toggleSave(restaurant)}>
+                            {isSaved(restaurant) ? '❤️ Saved' : '🤍 Save'}
+                        </button>
+                    </div>
+            ))}
+        </div>
 
         {/* show button OR restaurants */}
         {!locationRequested ? (
