@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import { useApp } from "../context/AppContext";
 import LocationPrompt from "../components/LocationPrompt";
+import CitySearchModal from "../components/CitySearchModal";
 
 function Home(){
 
@@ -10,6 +11,8 @@ function Home(){
     const [searchLoading, setSearchLoading] = useState(false);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(true);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [searchCity, setSearchCity] = useState('');
 
 
     // to save locationRequested for page changing through different pages it persists:
@@ -121,6 +124,38 @@ function Home(){
         return saved.some(r => r.fsq_place_id === restaurant.fsq_place_id)
     }
 
+    const handleCitySelect = async (cityName) => {
+
+        if (cityName === 'current') {
+            // let it trigger the browser location again
+            setLocationRequested(true)
+            setIsModalOpen(false)
+            return
+        }
+
+        try {
+            // fetch the data for cities
+            const res = await fetch(
+            `https://nominatim.openstreetmap.org/search?q=${cityName}&format=json&limit=1`
+            )
+            const data = await res.json()
+            console.log('Data Recieved:', data)
+            // now get that restaurant data and filter it to fit 
+            if(data.length === 0){
+                alert('City not found!')
+                return
+            }
+            // parsing the data to setLocation:
+            setLocation({ lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) })
+            // close the modal:
+            setIsModalOpen(false)
+
+        } catch(err) {
+            console.log('Error:', err)
+            setSearchLoading(false)
+        }
+    }
+
 
 
     if(loading && locationRequested) return <p>Getting your Location... 📍</p>
@@ -129,6 +164,21 @@ function Home(){
     return (
     <div>
         <h1>HalalNearMe 🌙</h1>
+
+        {/* the button for search a different city and the popup */}
+        <button onClick={() => setIsModalOpen(true)}>
+            🔍 Search a different city
+        </button>
+
+        <CitySearchModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            onCitySelect={handleCitySelect}
+        />
+
+
+        {/* now we need to implement where when we click the city the results are being displayed on UI */}
+
 
         {/* show button OR restaurants */}
         {!locationRequested ? (
@@ -156,6 +206,8 @@ function Home(){
             </div>
         )}
     </div>
+
+    
 )
 }
 
