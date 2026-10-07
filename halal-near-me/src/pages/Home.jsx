@@ -166,8 +166,6 @@ function Home(){
             setLocation({ lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) })
             // close the modal:
             setIsModalOpen(false)
-            // send the restaurants to setRestaurants useState and then  display them on div:
-            setRestaurants(data.results || [])
 
         } catch(err) {
             console.log('Error:', err)
@@ -184,7 +182,6 @@ function Home(){
     <div>
         <h1>HalalNearMe 🌙</h1>
 
-        {/* the button for search a different city and the popup */}
         <button onClick={() => setIsModalOpen(true)}>
             🔍 Search a different city
         </button>
@@ -195,35 +192,16 @@ function Home(){
             onCitySelect={handleCitySelect}
         />
 
-
-        {/* now we need to implement where when we click the city the results are being displayed on UI */}
-        {/* we need to map through the data and display it the same way we do it with the restaurants down below: */}
-        <div>
-            {restaurants.map(restaurant => (
-                    <div key={restaurant.fsq_place_id}>
-                        <h3>{restaurant.name}</h3>
-                        <p>📍 {restaurant.location?.address || 'Address not available'}</p>
-                        <p>📍 {restaurant.location?.postcode || 'Postcode not available'}</p>
-                        <p>📍 {restaurant.location?.locality || 'Locality not available'}</p>
-                        <p>🚶 {restaurant.distance}m away</p>
-                        {restaurant.tel && <p>📞 {restaurant.tel}</p>}
-                        <button onClick={() => toggleSave(restaurant)}>
-                            {isSaved(restaurant) ? '❤️ Saved' : '🤍 Save'}
-                        </button>
-                    </div>
-            ))}
-        </div>
-
-        {/* show button OR restaurants */}
-        {!locationRequested ? (
+        {/* Changed this into one clean block: */}
+        {!location && !locationRequested ? (
+            // no location at all so show the prompt
             <LocationPrompt onStart={() => setLocationRequested(true)} />
-        ) : !location ? (
-            // requested but no location yet → show loading
-            <p>Getting your location... 📍</p>
+        ) : searchLoading ? (
+            // fetching restaurants so show loading
+            <p>Searching for halal restaurants... 🔍</p>
         ) : (
+            // have results so show them
             <div>
-                {searchLoading && <p>Searching... 🔍</p>}
-
                 {restaurants.map(restaurant => (
                     <div key={restaurant.fsq_place_id}>
                         <h3>{restaurant.name}</h3>
@@ -240,8 +218,6 @@ function Home(){
             </div>
         )}
     </div>
-
-    
 )
 }
 
