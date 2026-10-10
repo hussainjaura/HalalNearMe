@@ -7,15 +7,21 @@ const AppContext = createContext()
 // to create the provider:
 export function AppProvider({children}){
 
+    // access the distance from here:
     const [location, setLocation] = useState(() => {
         try {
             const saved = localStorage.getItem('userLocation')
+            // I have to compare theses lat and log to the restaurants distance
+            console.log(saved)
             return saved ? JSON.parse(saved) : null
         } catch {
             localStorage.removeItem('userLocation')
             return null
         }
     })
+
+    // to save the user real gps location:
+    const [userRealLocation, setUserRealLocation] = useState(null);
 
     const [locationRequested, setLocationRequested] = useState(false);
 
@@ -97,7 +103,7 @@ export function AppProvider({children}){
     return(
         <AppContext.Provider value={{
             location, setLocation, locationRequested, setLocationRequested
-            , login, logout, user, token, isAuthenticated, authFetch, saved, setSaved
+            , login, logout, user, token, isAuthenticated, authFetch, saved, setSaved, userRealLocation, setUserRealLocation
         }}
          >{children}</AppContext.Provider>
     )

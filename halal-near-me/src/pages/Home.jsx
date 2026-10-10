@@ -6,12 +6,36 @@ import CitySearchModal from "../components/CitySearchModal";
 function Home(){
 
     // lets put some states:
-    const {location, setLocation, locationRequested, setLocationRequested, authFetch, isAuthenticated, saved, setSaved} = useApp();
+    const {location, setLocation, locationRequested, setLocationRequested, authFetch, isAuthenticated, saved, setSaved, userRealLocation, setUserRealLocation} = useApp();
     const [restaurants, setRestaurants] = useState([]);
     const [searchLoading, setSearchLoading] = useState(false);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
+
+        
+    // the next feature we are goign to implement is that we will have the filter distance and then each restaurant should show far it is
+    // from our live location!  
+    // this formula is Haversine Formula and it calculates the distance between 
+    // 2 points on a sphere using their lat and longitude coordinates:
+    function getDistanceMiles(lat1,lng1,lat2,lng2){
+        // earth radius:
+        const R = 3958.8
+
+        // convert the degrees to radians:
+        const dLat = (lat2 - lat1) * Math.PI / 180
+        const dLng = (lng2 - lng1) * Math.PI / 180
+
+        const a = 
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLng / 2) * Math.sin(dLng / 2)
+    
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+        // distance in miles:
+        return R * c
+
+    }
 
 
     // to save locationRequested for page changing through different pages it persists:
@@ -38,10 +62,10 @@ function Home(){
 
         navigator.geolocation.getCurrentPosition(
             (position) => {
-                setLocation({
-                    lat: position.coords.latitude, 
-                    lng: position.coords.longitude
-                })
+                const coords = { lat: position.coords.latitude, lng: position.coords.longitude }
+                setLocation(coords)
+                // saving the real gps location separately:
+                setUserRealLocation(coords) 
                 setLoading(false)
             },
             (err) => {
@@ -59,6 +83,19 @@ function Home(){
         const fetchRestaurants = async() => {
             setSearchLoading(true);
 
+
+            // get real GPS position fresh right now:
+            const getRealPosition = () => new Promise((resolve) => {
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+                    // if GPS fails resolve with null with no crash:
+                    () => resolve(null) 
+                )
+            })
+
+            const realPos = await getRealPosition()
+            if(realPos) setUserRealLocation(realPos)
+
             try {
                 // fetch url
                 // add this BEFORE the fetch:
@@ -71,7 +108,27 @@ function Home(){
 
                 const data = await res.json();
                 console.log('Data Recieved:', data)
-                setRestaurants(data.results || [])
+
+                // after fetching now we wanna have the distance from the user locations to the restaurant:
+                const resultsWithDistance = (data.results || []).map(restaurant => {
+                    const restLat = restaurant.latitude
+                    const restLng = restaurant.longitude
+
+                    console.log("Values for the restaurant location: ",restLat,restLng)
+
+                    if(restLat && restLng && realPos){
+                        const miles = getDistanceMiles(
+                            realPos.lat,realPos.lng,restLat,restLng
+                        )
+                        console.log('Miles calculated:', miles)
+                        return {...restaurant, realDistance: miles}
+                    }
+                    console.log('Full restaurant object:', JSON.stringify(restaurant, null, 2))
+                    return restaurant
+                })
+
+                // add the new added distance to the useState:
+                setRestaurants(resultsWithDistance)
                 setSearchLoading(false)
             } catch(error){
                 console.log('Error:', error)
@@ -111,7 +168,8 @@ function Home(){
                     postcode: restaurant.location?.postcode || null,
                     locality: restaurant.location?.locality || null,
                     phone: restaurant.tel,
-                    distance: restaurant.distance
+                    // this distance should be the distance from the live locations in MILES
+                    distance: restaurant.realDistance ? parseFloat(restaurant.realDistance.toFixed(2)) : parseFloat((restaurant.distance / 1609.34).toFixed(2))
                 })
             })
             setSaved([...saved, restaurant])
@@ -137,10 +195,13 @@ function Home(){
             // then get real location directly:
             navigator.geolocation.getCurrentPosition(
             (position) => {
-                setLocation({
+                const coords = {
                     lat: position.coords.latitude,
                     lng: position.coords.longitude
-                })
+                }
+                setLocation(coords)
+                // updating user location here as well:
+                setUserRealLocation(coords) 
             },
             (err) => {
                 alert('Please allow location access!')
@@ -162,6 +223,7 @@ function Home(){
                 alert('City not found!')
                 return
             }
+
             // parsing the data to setLocation:
             setLocation({ lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) })
             // close the modal:
@@ -172,7 +234,6 @@ function Home(){
             setSearchLoading(false)
         }
     }
-
 
 
     if(loading && locationRequested) return <p>Getting your Location... 📍</p>
@@ -208,7 +269,12 @@ function Home(){
                         <p>📍 {restaurant.location?.address || 'Address not available'}</p>
                         <p>📍 {restaurant.location?.postcode || 'Postcode not available'}</p>
                         <p>📍 {restaurant.location?.locality || 'Locality not available'}</p>
-                        <p>🚶 {restaurant.distance}m away</p>
+                        {/* we are going to change this and get miles here: */}
+                        {/* to get the distance from user to restaurant and if the realDistance doesnt exist then convert from meters to miles: */}
+                        <p>🚶 {restaurant.realDistance 
+                            ? `${restaurant.realDistance.toFixed(1)} miles away` 
+                            : `${(restaurant.distance / 1609.34).toFixed(1)} miles away`}
+                        </p>
                         {restaurant.tel && <p>📞 {restaurant.tel}</p>}
                         <button onClick={() => toggleSave(restaurant)}>
                             {isSaved(restaurant) ? '❤️ Saved' : '🤍 Save'}
