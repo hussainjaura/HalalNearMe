@@ -12,6 +12,10 @@ function Home(){
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    // useState to filter out distance and range for a restaurant:
+    const [selectedDistance, setSelectedDistance] = useState(Infinity);
+    // array for miles:
+    const distances = [1,3,5,10,25,'All']
 
         
     // the next feature we are goign to implement is that we will have the filter distance and then each restaurant should show far it is
@@ -114,16 +118,16 @@ function Home(){
                     const restLat = restaurant.latitude
                     const restLng = restaurant.longitude
 
-                    console.log("Values for the restaurant location: ",restLat,restLng)
+                    // console.log("Values for the restaurant location: ",restLat,restLng)
 
                     if(restLat && restLng && realPos){
                         const miles = getDistanceMiles(
                             realPos.lat,realPos.lng,restLat,restLng
                         )
-                        console.log('Miles calculated:', miles)
+                        // console.log('Miles calculated:', miles)
                         return {...restaurant, realDistance: miles}
                     }
-                    console.log('Full restaurant object:', JSON.stringify(restaurant, null, 2))
+                    // console.log('Full restaurant object:', JSON.stringify(restaurant, null, 2))
                     return restaurant
                 })
 
@@ -236,9 +240,18 @@ function Home(){
         }
     }
 
+    // filtered restaurants for users to select from the distance filter:
+    console.log('restaurants state:', restaurants.length)
+    const filteredRestaurants = restaurants.filter(r => {
+        const distanceInMiles = r.distance / 1609.34
+        console.log('distance in miles:', distanceInMiles, 'selected:', selectedDistance)
+
+        return distanceInMiles <= selectedDistance
+    })
 
     if(loading && locationRequested) return <p>Getting your Location... 📍</p>
     if(error) return <p style={{ color: 'red' }} >{error}</p>
+
 
     return (
     <div>
@@ -264,7 +277,17 @@ function Home(){
         ) : (
             // have results so show them
             <div>
-                {restaurants.map(restaurant => (
+                {/* we need to implement the sort by distance feature now: */}
+                <div>
+                    {distances.map(distance => (
+                        // passing down the distance as prop to its parent element:
+                        // if distance is all then all restaurants should be shown otherwise the distance selected:
+                        <button key={distance} onClick={() => {setSelectedDistance(distance === 'All' ? Infinity : distance)}} >{distance} miles</button>
+                    ))}
+                </div>
+                    
+                
+                {filteredRestaurants.map(restaurant => (
                     <div key={restaurant.fsq_place_id}>
                         <h3>{restaurant.name}</h3>
                         <p>📍 {restaurant.location?.address || 'Address not available'}</p>

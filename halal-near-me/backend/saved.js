@@ -23,6 +23,12 @@ router.get('/', authMiddleware, async(req,res) => {
 // post request to save the restaurants to the database:
 router.post('/', authMiddleware, async (req,res) => {
     const { fsq_place_id, name, address, postcode, locality, phone, distance } = req.body
+
+    // if missing fsq_place_id then:
+    if(!fsq_place_id || !name){
+        return res.status(400).json({ error: 'Missing Required Fields!' })
+    }
+
     try {
         // check if its already saved:
         const existing = await pool.query(
