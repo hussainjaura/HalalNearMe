@@ -181,6 +181,7 @@ function Home(){
         return saved.some(r => r.fsq_place_id === restaurant.fsq_place_id)
     }
 
+    // need to work on this now and if the city is searched it should look for that city and display the results: 
     const handleCitySelect = async (cityName) => {
 
         // so what is happening is that when the user sets the location then it sets the cityName to that city

@@ -42,7 +42,7 @@ function CitySearchModal({ onClose, isOpen, onCitySelect }) {
                     onChange={(e) => setSearchInput(e.target.value)}
                     placeholder="Type a city..."
                 />
-                <button onClick={() => { onCitySelect(city); onClose() }}>Search</button>
+                <button onClick={() => { onCitySelect(searchInput); onClose() }}>Search</button>
             </div>
         </div>
     )
