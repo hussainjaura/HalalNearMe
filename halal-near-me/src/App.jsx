@@ -1,10 +1,21 @@
-import {BrowserRouter, Routes, Route, Link, useNavigate} from 'react-router-dom'
+import {BrowserRouter, Routes, Route, Link, useNavigate, Navigate} from 'react-router-dom'
 import { useApp } from './context/AppContext'
 import Home from './pages/Home'
 import Saved from './pages/Saved'
 import About from './pages/About'
 import SignIn from './pages/SignIn'
 import SignUp from './pages/SignUp'
+
+// we are working on a protected route function that if a user tries to go to /saved route directly
+// they get directed back to sigin for security reasons:
+function ProtectedRoute({ children }){
+  const { isAuthenticated } = useApp()
+  if(!isAuthenticated){
+    return <Navigate to="/signin" replace />
+  }
+  return children
+}
+
 
 function Navigation(){
 
@@ -50,7 +61,12 @@ function App(){
                 <Route path="/about" element={<About />} />
                 <Route path="/signin" element={<SignIn />} />
                 <Route path='/signup' element={<SignUp />} />
-                <Route path='/saved' element={<Saved />} />
+                <Route path='/saved' element={
+                  <ProtectedRoute>
+                    {/* saved is children that is passed down from its parent element */}
+                    <Saved />
+                  </ProtectedRoute>
+                } />
             </Routes>
     </BrowserRouter>    
   )
