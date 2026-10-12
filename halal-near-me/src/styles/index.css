@@ -1,0 +1,256 @@
+/* Global Styles for my app the design system is with these colors: deep navy base, warm gold accent, Inter font
+  all colours defined as CSS variables for easy theming */
+
+
+
+/* google font import:*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* CSS Custom Properties:*/
+:root {
+  /* Core palette: */
+  --navy-deep:    #0F1B2D;
+  --navy-mid:     #1A2E45; 
+  --navy-light:   #243B55;
+  --gold:         #C9A84C; 
+  --gold-dim:     #A8893C;  
+  --offwhite:     #F5F0E8;
+  --muted:        #6B8CAE; 
+  --danger:       #E8534A;  
+  --danger-dim:   #C44039; 
+  --success:      #3DAA6E;  
+
+  /* Spacing scale: */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   40px;
+  --space-2xl:  64px;
+
+  /* Border radius: */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-pill: 100px;
+
+  /* Typography scale: */
+  --text-xs:    12px;
+  --text-sm:    14px;
+  --text-base:  16px;
+  --text-lg:    18px;
+  --text-xl:    22px;
+  --text-2xl:   28px;
+  --text-3xl:   36px;
+  --text-4xl:   48px;
+
+  /* Transitions: */
+  --transition: 200ms ease;
+
+  /* Navbar height used to offset page content: */
+  --navbar-height: 64px;
+}
+
+/* Reset: */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base: */
+html {
+  font-size: var(--text-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  /* dark navy background covers the whole page: */
+  background-color: var(--navy-deep);
+  color: var(--offwhite);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* offset content below the fixed navbar: */
+#root {
+  padding-top: var(--navbar-height);
+}
+
+/* Typography: */
+h1, h2, h3, h4 {
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--offwhite);
+}
+
+h1 { font-size: var(--text-3xl); }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); }
+h4 { font-size: var(--text-lg); }
+
+p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--gold-dim);
+}
+
+/* focus ring keyboard accessibility: */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Buttons: */
+
+/* primary button gold fill: */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  background-color: var(--gold);
+  color: var(--navy-deep);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 10px var(--space-lg);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  background-color: var(--gold-dim);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ghost button outlined: */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  background-color: transparent;
+  color: var(--offwhite);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: 10px var(--space-lg);
+  border: 1px solid var(--navy-light);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* danger button: */
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background-color: transparent;
+  color: var(--danger);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: 8px 14px;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.btn-danger:hover {
+  background-color: var(--danger);
+  color: var(--offwhite);
+}
+
+/* Form inputs: */
+.input {
+  width: 100%;
+  background-color: var(--navy-light);
+  color: var(--offwhite);
+  font-family: inherit;
+  font-size: var(--text-base);
+  padding: 12px var(--space-md);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition);
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--muted);
+}
+
+.input:focus {
+  border-color: var(--gold);
+}
+
+/* Label above an input: */
+.form-label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: var(--space-xs);
+}
+
+/* Page wrapper, centres content, adds side padding: */
+.page-container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+/* Error and status messages: */
+.msg-error {
+  color: var(--danger);
+  font-size: var(--text-sm);
+  margin-top: var(--space-xs);
+}
+
+.msg-loading {
+  color: var(--muted);
+  font-size: var(--text-base);
+  padding: var(--space-xl) 0;
+  text-align: center;
+}
+
+/* Reduced motion, respect system preference: */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

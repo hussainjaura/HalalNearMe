@@ -1,0 +1,102 @@
+/* About Page: */
+.about-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md) var(--space-2xl);
+}
+
+/* Hero section at top of About: */
+.about-hero {
+  margin-bottom: var(--space-2xl);
+}
+
+.about-hero__title {
+  font-size: clamp(var(--text-2xl), 4vw, var(--text-3xl));
+  font-weight: 700;
+  color: var(--offwhite);
+  margin-bottom: var(--space-md);
+  line-height: 1.2;
+}
+
+/* Gold underline accent on the key word: */
+.about-hero__accent {
+  color: var(--gold);
+}
+
+.about-hero__lead {
+  font-size: var(--text-lg);
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 580px;
+}
+
+/* Divider between sections: */
+.about-divider {
+  height: 1px;
+  background-color: var(--navy-light);
+  margin: var(--space-xl) 0;
+}
+
+/* A single section block on the About page: */
+.about-section {
+  margin-bottom: var(--space-xl);
+}
+
+.about-section__title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--offwhite);
+  margin-bottom: var(--space-sm);
+}
+
+.about-section__body {
+  font-size: var(--text-base);
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+/* Feature list three items side by side on desktop: */
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.about-feature {
+  background-color: var(--navy-mid);
+  border: 1px solid var(--navy-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+}
+
+.about-feature__icon {
+  font-size: 28px;
+  margin-bottom: var(--space-sm);
+  display: block;
+}
+
+.about-feature__title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--offwhite);
+  margin-bottom: var(--space-xs);
+}
+
+.about-feature__text {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* CTA at the bottom */
+.about-cta {
+  margin-top: var(--space-2xl);
+  text-align: center;
+}
+
+.about-cta__text {
+  font-size: var(--text-base);
+  color: var(--muted);
+  margin-bottom: var(--space-md);
+}

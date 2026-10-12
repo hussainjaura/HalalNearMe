@@ -1,0 +1,268 @@
+/* Home Page Styling: */
+
+/* Hero Section: */
+.home-hero {
+  /* Vertically centres the location prompt in the viewport: */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(80vh - var(--navbar-height));
+  text-align: center;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.home-hero__eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+  margin-bottom: var(--space-md);
+}
+
+.home-hero__title {
+  font-size: clamp(var(--text-2xl), 5vw, var(--text-4xl));
+  font-weight: 700;
+  color: var(--offwhite);
+  line-height: 1.15;
+  max-width: 560px;
+  margin-bottom: var(--space-md);
+}
+
+.home-hero__sub {
+  font-size: var(--text-base);
+  color: var(--muted);
+  max-width: 400px;
+  margin-bottom: var(--space-xl);
+}
+
+/* City Search Trigger button: */
+.home-actions {
+  /* row containing the search a different city button: */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.home-actions__location {
+  /* shows current search location text: */
+  font-size: var(--text-sm);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.home-actions__location-icon {
+  color: var(--gold);
+}
+
+
+/* Distance filter pill row: */
+.distance-filter {
+  /* horizontal scrolling row of distance pills: */
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding-bottom: var(--space-xs);
+  margin-bottom: var(--space-lg);
+  /* hide scrollbar but keep scroll functionality: */
+  scrollbar-width: none;
+}
+
+.distance-filter::-webkit-scrollbar {
+  display: none;
+}
+
+.distance-pill {
+  /* each distance filter button: */
+  flex-shrink: 0;
+  background-color: var(--navy-mid);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: 7px 16px;
+  border: 1px solid var(--navy-light);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+  white-space: nowrap;
+}
+
+.distance-pill:hover {
+  border-color: var(--gold);
+  color: var(--offwhite);
+}
+
+/* active selected pill which is gold outline and brighter text now: */
+.distance-pill--active {
+  background-color: rgba(201, 168, 76, 0.15);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Restaurant List: */
+.restaurant-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Single restaurant card: */
+.restaurant-card {
+  background-color: var(--navy-mid);
+  border: 1px solid var(--navy-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  /* Subtle hover lift draws attention without animating everything: */
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.restaurant-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+/* top row name and save button side by side: */
+.restaurant-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.restaurant-card__name {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--offwhite);
+  line-height: 1.3;
+}
+
+/* address, distance, phone row: */
+.restaurant-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.restaurant-card__meta-item {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* pin and phone icons: */
+.restaurant-card__meta-icon {
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* Distance badge highlighted in gold: */
+.restaurant-card__distance {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--gold);
+  margin-top: var(--space-xs);
+}
+
+/* Save / heart button: */
+.save-btn {
+  background: none;
+  border: 1px solid var(--navy-light);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: 6px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+.save-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Saved state gold fill: */
+.save-btn--saved {
+  background-color: rgba(201, 168, 76, 0.15);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* loaing states: */
+.home-loading {
+  text-align: center;
+  padding: var(--space-2xl) 0;
+  color: var(--muted);
+  font-size: var(--text-base);
+}
+
+.home-empty {
+  text-align: center;
+  padding: var(--space-2xl) 0;
+}
+
+.home-empty p {
+  color: var(--muted);
+  font-size: var(--text-base);
+  margin-top: var(--space-sm);
+}
+
+/* Location prompt card:*/
+.location-prompt {
+  /* centred card that asks for location: */
+  background-color: var(--navy-mid);
+  border: 1px solid var(--navy-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl) var(--space-xl);
+  text-align: center;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.location-prompt__icon {
+  font-size: 40px;
+  margin-bottom: var(--space-md);
+  display: block;
+}
+
+.location-prompt__title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--offwhite);
+  margin-bottom: var(--space-sm);
+}
+
+.location-prompt__text {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-lg);
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Responsive: */
+@media (max-width: 600px) {
+  .restaurant-card__header {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .save-btn {
+    align-self: flex-start;
+  }
+}

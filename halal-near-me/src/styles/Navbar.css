@@ -1,0 +1,224 @@
+/* Navbar fixed top bar with mobile hamburger menu: */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height);
+  z-index: 100;
+  background-color: rgba(15, 27, 45, 0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--navy-light);
+}
+
+.navbar__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Branding logo: */
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  text-decoration: none;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--offwhite);
+  letter-spacing: -0.3px;
+  /* stays above the mobile overlay */
+  z-index: 101;
+}
+
+.navbar__brand-dot {
+  color: var(--gold);
+}
+
+/* Desktop nav links: */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  list-style: none;
+}
+
+.navbar__links a {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.navbar__links a:hover {
+  color: var(--offwhite);
+}
+
+.navbar__greeting {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.navbar__signout {
+  background: none;
+  border: 1px solid var(--navy-light);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.navbar__signout:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* Hamburger button for mobile only screens: */
+.navbar__hamburger {
+  /* hidden on desktop */
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 101;
+}
+
+/* the three lines of the hamburger icon: */
+.navbar__hamburger-line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--offwhite);
+  border-radius: 2px;
+  transition: transform 200ms ease, opacity 200ms ease;
+  transform-origin: center;
+}
+
+/* animate hamburger so X when menu is open: */
+.navbar__hamburger--open .navbar__hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.navbar__hamburger--open .navbar__hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+.navbar__hamburger--open .navbar__hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile screen slide-in drawer: */
+.navbar__drawer {
+  /* off screen to the right by default: */
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 260px;
+  background-color: var(--navy-mid);
+  border-left: 1px solid var(--navy-light);
+  z-index: 100;
+  padding: calc(var(--navbar-height) + var(--space-lg)) var(--space-lg) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  /* hidden off-right: */
+  transform: translateX(100%);
+  transition: transform 280ms ease;
+}
+
+/* When open, slides into view */
+.navbar__drawer--open {
+  transform: translateX(0);
+}
+
+/* Links inside the drawer: */
+.navbar__drawer a {
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--offwhite);
+  text-decoration: none;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--navy-light);
+  display: block;
+}
+
+.navbar__drawer a:last-of-type {
+  border-bottom: none;
+}
+
+.navbar__drawer a:hover {
+  color: var(--gold);
+}
+
+/* Greetings inside drawer: */
+.navbar__drawer-greeting {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--navy-light);
+}
+
+/* Sign out button inside drawer: */
+.navbar__drawer-signout {
+  /* pushes to bottom of drawer */
+  margin-top: auto; 
+  background: none;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: 10px var(--space-md);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: background-color var(--transition);
+}
+
+.navbar__drawer-signout:hover {
+  background-color: var(--danger);
+  color: var(--offwhite);
+}
+
+/* semi transparent backdrop behind drawer this will close on click: */
+.navbar__backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(10, 18, 30, 0.6);
+  z-index: 99;
+}
+
+.navbar__backdrop--open {
+  display: block;
+}
+
+/* responsive at 700px: */
+@media (max-width: 700px) {
+  .navbar__inner {
+    padding: 0 var(--space-md);
+  }
+
+  /* Hide desktop links: */
+  .navbar__links {
+    display: none;
+  }
+
+  /* Show hamburger button: */
+  .navbar__hamburger {
+    display: flex;
+  }
+}

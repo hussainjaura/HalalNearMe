@@ -2,8 +2,6 @@ import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import pool from './db.js';
-import dotenv from 'dotenv'
-dotenv.config()
 
 
 // now we want to use our database
@@ -54,8 +52,6 @@ router.post('/register', async (req, res) => {
             { expiresIn: '7d' }
         )
 
-        // only for developement purposes:
-        console.log('Token Recieved:', token)
 
         res.status(201).json({
             message: 'Account created successfully!',

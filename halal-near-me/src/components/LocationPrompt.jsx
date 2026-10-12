@@ -1,10 +1,22 @@
-function LocationPrompt({onStart}){
-    
+// LocationPrompt shown when user hasn't granted location yet:
+function LocationPrompt({ onStart }){
     return(
-        <div>
-            <h3>Find Halal Near Me</h3>
-            <p>tap to discover halal spots. We'd ask for your location first.</p>
-            <button onClick={onStart}>Tap to Start</button>
+        <div className="home-hero">
+            <p className="home-hero__eyebrow">Halal food near you</p>
+            <h1 className="home-hero__title">Find halal restaurants wherever you are</h1>
+            <p className="home-hero__sub">
+                We'll use your location to show you the closest halal spots. Nothing is stored.
+            </p>
+            <div className="location-prompt">
+                <span className="location-prompt__icon">📍</span>
+                <h2 className="location-prompt__title">Find Halal Near Me</h2>
+                <p className="location-prompt__text">
+                    Tap below and we'll ask for your location, then show you halal restaurants nearby.
+                </p>
+                <button className="btn-primary" onClick={onStart}>
+                    Tap to start
+                </button>
+            </div>
         </div>
     )
 }

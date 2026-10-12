@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {BrowserRouter, Routes, Route, Link, useNavigate, Navigate} from 'react-router-dom'
 import { useApp } from './context/AppContext'
 import Home from './pages/Home'
@@ -5,9 +6,12 @@ import Saved from './pages/Saved'
 import About from './pages/About'
 import SignIn from './pages/SignIn'
 import SignUp from './pages/SignUp'
+import './styles/index.css'
+import './styles/Navbar.css'
+import './styles/Footer.css'
 
-// we are working on a protected route function that if a user tries to go to /saved route directly
-// they get directed back to sigin for security reasons:
+// ProtectedRoute checks if user is logged in before rendering the page.
+// If not logged in, redirects to /signin, replacing history so Back doesn't loop:
 function ProtectedRoute({ children }){
   const { isAuthenticated } = useApp()
   if(!isAuthenticated){
@@ -16,59 +20,150 @@ function ProtectedRoute({ children }){
   return children
 }
 
-
+// Navigation bar fixed to top with hamburger menu on mobile:
 function Navigation(){
-
   const { isAuthenticated, logout, user } = useApp()
   const navigate = useNavigate()
 
-  const handleLogout =() => {
-    // this would clear the tokens from the appcontext:
+  // Controls whether the mobile drawer is open or closed
+  const [drawerOpen, setDrawerOpen] = useState(false)
+
+  const handleLogout = () => {
     logout()
-    // navigate to home page as you are logged out:
+    setDrawerOpen(false)
     navigate('/')
   }
 
-  // now we need to have a functionality where if user is authenticated then we have to show the user:
-  // signIN and Hello username: 
+  // Close drawer when a link is clicked
+  const closeDrawer = () => setDrawerOpen(false)
+
   return (
-    <nav>
-      <Link to="/">Home</Link>
-      <Link to="/about">About</Link>
-      {isAuthenticated ? (
-        <>
-        <span>Hello {user?.fullName}!</span>
-        <Link to='/saved'>Saved</Link>
-        <button onClick={handleLogout} >Signout</button>
-        </>
-      ) : (
-        <>
-        <Link to="/signin">Sign In</Link>
-        <Link to="/signup">Sign Up</Link>
-        </>
-      ) }
-    </nav>
+    <>
+      <nav className="navbar">
+        <div className="navbar__inner">
+
+          {/* Brand / logo */}
+          <Link to="/" className="navbar__brand" onClick={closeDrawer}>
+            ☽ HalalNearMe<span className="navbar__brand-dot">.</span>
+          </Link>
+
+          {/* Desktop links — hidden on mobile */}
+          <ul className="navbar__links">
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/about">About</Link></li>
+            {isAuthenticated ? (
+              <>
+                <li className="navbar__greeting">Hi, {user?.fullName?.split(' ')[0]}</li>
+                <li><Link to="/saved">Saved</Link></li>
+                <li>
+                  <button className="navbar__signout" onClick={handleLogout}>
+                    Sign out
+                  </button>
+                </li>
+              </>
+            ) : (
+              <>
+                <li><Link to="/signin">Sign in</Link></li>
+                <li>
+                  <Link to="/signup">
+                    <button className="btn-primary" style={{ padding: '7px 16px', fontSize: '14px' }}>
+                      Sign up
+                    </button>
+                  </Link>
+                </li>
+              </>
+            )}
+          </ul>
+
+          {/* Hamburger button visible only on mobile: */}
+          <button
+            className={`navbar__hamburger ${drawerOpen ? 'navbar__hamburger--open' : ''}`}
+            onClick={() => setDrawerOpen(prev => !prev)}
+            aria-label="Open menu"
+          >
+            {/* three lines that animate into an X when open */}
+            <span className="navbar__hamburger-line" />
+            <span className="navbar__hamburger-line" />
+            <span className="navbar__hamburger-line" />
+          </button>
+
+        </div>
+      </nav>
+
+      {/* Semi transparent backdrop if clicking it closes the drawer: */}
+      <div
+        className={`navbar__backdrop ${drawerOpen ? 'navbar__backdrop--open' : ''}`}
+        onClick={closeDrawer}
+      />
+
+      {/* Mobile slide in drawer: */}
+      <div className={`navbar__drawer ${drawerOpen ? 'navbar__drawer--open' : ''}`}>
+
+        {isAuthenticated && (
+          <p className="navbar__drawer-greeting">Hi, {user?.fullName}</p>
+        )}
+
+        <Link to="/" onClick={closeDrawer}>Home</Link>
+        <Link to="/about" onClick={closeDrawer}>About</Link>
+
+        {isAuthenticated ? (
+          <>
+            <Link to="/saved" onClick={closeDrawer}>Saved</Link>
+            <button className="navbar__drawer-signout" onClick={handleLogout}>
+              Sign out
+            </button>
+          </>
+        ) : (
+          <>
+            <Link to="/signin" onClick={closeDrawer}>Sign in</Link>
+            <Link to="/signup" onClick={closeDrawer}>Sign up</Link>
+          </>
+        )}
+
+      </div>
+    </>
   )
 }
 
+// Footer that will be shown on every page:
+function Footer(){
+  return (
+    <footer className="footer">
+      <div className="footer__inner">
+        <div>
+          <div className="footer__brand">☽ HalalNearMe.</div>
+          <div className="footer__tagline">Find halal spots near you, anywhere in the UK.</div>
+        </div>
+        <ul className="footer__links">
+          <li><Link to="/">Home</Link></li>
+          <li><Link to="/about">About</Link></li>
+          <li><Link to="/saved">Saved</Link></li>
+        </ul>
+      </div>
+      <div className="footer__copy">
+        © {new Date().getFullYear()} HalalNearMe. Built for the community.
+      </div>
+    </footer>
+  )
+}
 
 function App(){
   return(
-    <BrowserRouter>        {/* ← opens here */}
-            <Navigation />
-            <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/signin" element={<SignIn />} />
-                <Route path='/signup' element={<SignUp />} />
-                <Route path='/saved' element={
-                  <ProtectedRoute>
-                    {/* saved is children that is passed down from its parent element */}
-                    <Saved />
-                  </ProtectedRoute>
-                } />
-            </Routes>
-    </BrowserRouter>    
+    <BrowserRouter>
+      <Navigation />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/signin" element={<SignIn />} />
+        <Route path='/signup' element={<SignUp />} />
+        <Route path='/saved' element={
+          <ProtectedRoute>
+            <Saved />
+          </ProtectedRoute>
+        } />
+      </Routes>
+      <Footer />
+    </BrowserRouter>
   )
 }
 

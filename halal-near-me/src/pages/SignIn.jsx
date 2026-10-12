@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useApp } from "../context/AppContext";
-import { useNavigate } from "react-router-dom";
- 
+import { useNavigate, Link } from "react-router-dom";
+import '../styles/Auth.css'
 
 
 function SignIn() {
@@ -34,7 +34,7 @@ function SignIn() {
 
 
         try{
-            const res = await fetch('http://localhost:3000/auth/signin', {
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/signin`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -66,37 +66,56 @@ function SignIn() {
     }
 
     return (
-        <div>
-            <form onSubmit={handleSubmit} >
-                <div className="container">
-                    <label><b>Email</b></label>
-                    <input
-                        type="text"
-                        placeholder="Enter Email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                    />
+        <div className="auth-page">
+            <div className="auth-card">
 
-                    <label htmlFor="psw"><b>Password</b></label>
-                    <input
-                        type="password"
-                        placeholder="Enter Password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                    />
-                    {error && <p style={{color: 'red'}}>{error}</p>}
+                <span className="auth-card__brand">☽ HalalNearMe</span>
+                <h1 className="auth-card__title">Sign in</h1>
 
-                    <button type="submit" disabled={loading} >{loading ? 'Signing In...' : 'Sign In'}</button>
+                <form onSubmit={handleSubmit}>
 
-                    <label>
+                    <div className="auth-field">
+                        <label className="form-label" htmlFor="email">Email</label>
                         <input
-                            type="checkbox"
-                            defaultChecked={true}
-                            name="remember"
-                        /> Remember me
+                            id="email"
+                            className="input"
+                            type="text"
+                            placeholder="you@example.com"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                        />
+                    </div>
+
+                    <div className="auth-field">
+                        <label className="form-label" htmlFor="password">Password</label>
+                        <input
+                            id="password"
+                            className="input"
+                            type="password"
+                            placeholder="Enter your password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                        />
+                    </div>
+
+                    <label className="auth-remember">
+                        <input type="checkbox" defaultChecked={true} name="remember" />
+                        Keep me signed in
                     </label>
-                </div>
-            </form>
+
+                    {error && <div className="auth-error">{error}</div>}
+
+                    <button className="btn-primary auth-submit" type="submit" disabled={loading}>
+                        {loading ? 'Signing in…' : 'Sign in'}
+                    </button>
+
+                </form>
+
+                <p className="auth-footer">
+                    New here? <Link to="/signup">Create an account</Link>
+                </p>
+
+            </div>
         </div>
     )
 }

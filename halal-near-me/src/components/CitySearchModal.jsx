@@ -1,48 +1,69 @@
 import { useState } from "react";
+import '../styles/CitySearchModal.css'
 
-
+// Popular UK cities shown as quick pick buttons
 const popularCities = ['London', 'Birmingham', 'Manchester', 'Leeds', 'Glasgow', 'Liverpool', 'Bristol', 'Sheffield']
 
 function CitySearchModal({ onClose, isOpen, onCitySelect }) {
 
     const [searchInput, setSearchInput] = useState('');
 
-
-    // if the modal is close then render nothing:
+    // If modal is closed render nothing at all:
     if(!isOpen) return null
 
-
     return (
-        <div>
-            {/* white popup box */}
-            <div>
-                <button onClick={onClose}>X</button>
-                <h2>Search a different city</h2>
-                <p>We'll search for halal spots there instead of around you.</p>
+        // transparent backdrop covers the whole screen
+        <div className="modal-backdrop">
 
-                {/* use current location */}
-                <div onClick={() => { onCitySelect('current'); onClose() }}>
-                    📍 Use my current location
+            <div className="modal">
+
+                {/* Heading + close button: */}
+                <div className="modal__header">
+                    <div>
+                        <h2 className="modal__title">Search a city</h2>
+                        <p className="modal__sub">We'll search for halal spots there instead of around you.</p>
+                    </div>
+                    <button className="modal__close" onClick={onClose} aria-label="Close">✕</button>
                 </div>
 
-                {/* popular cities */}
-                <p>POPULAR</p>
-                <div>
+                {/* use current GPS location option */}
+                <div className="modal-location-row" onClick={() => { onCitySelect('current'); onClose() }}>
+                    <span className="modal-location-row__icon">📍</span>
+                    <span className="modal-location-row__text">Use my current location</span>
+                </div>
+
+                {/*popular city quick picks */}
+                <p className="modal-section-label">Popular</p>
+                <div className="modal-cities">
                     {popularCities.map(city => (
-                        <button key={city} onClick={() => { onCitySelect(city); onClose() }}>
+                        <button
+                            key={city}
+                            className="modal-city-btn"
+                            onClick={() => { onCitySelect(city); onClose() }}
+                        >
                             {city}
                         </button>
                     ))}
                 </div>
 
-                {/* search input */}
-                <p>SEARCH ANY CITY</p>
-                <input 
-                    value={searchInput}
-                    onChange={(e) => setSearchInput(e.target.value)}
-                    placeholder="Type a city..."
-                />
-                <button onClick={() => { onCitySelect(searchInput); onClose() }}>Search</button>
+                {/* Free text city search */}
+                <p className="modal-section-label">Search any city</p>
+                <div className="modal-search-row">
+                    <input
+                        className="input"
+                        value={searchInput}
+                        onChange={(e) => setSearchInput(e.target.value)}
+                        placeholder="Type a city..."
+                        onKeyDown={(e) => { if(e.key === 'Enter') { onCitySelect(searchInput); onClose() }}}
+                    />
+                    <button
+                        className="btn-primary"
+                        onClick={() => { onCitySelect(searchInput); onClose() }}
+                    >
+                        Search
+                    </button>
+                </div>
+
             </div>
         </div>
     )

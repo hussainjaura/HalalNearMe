@@ -2,6 +2,7 @@ import { useState, useEffect } from "react"
 import { useApp } from "../context/AppContext";
 import LocationPrompt from "../components/LocationPrompt";
 import CitySearchModal from "../components/CitySearchModal";
+import '../styles/Home.css'
 
 function Home(){
 
@@ -17,10 +18,10 @@ function Home(){
     // array for miles:
     const distances = [1,3,5,10,25,'All']
 
-        
+
     // the next feature we are goign to implement is that we will have the filter distance and then each restaurant should show far it is
-    // from our live location!  
-    // this formula is Haversine Formula and it calculates the distance between 
+    // from our live location!
+    // this formula is Haversine Formula and it calculates the distance between
     // 2 points on a sphere using their lat and longitude coordinates:
     function getDistanceMiles(lat1,lng1,lat2,lng2){
         // earth radius:
@@ -30,11 +31,11 @@ function Home(){
         const dLat = (lat2 - lat1) * Math.PI / 180
         const dLng = (lng2 - lng1) * Math.PI / 180
 
-        const a = 
+        const a =
         Math.sin(dLat / 2) * Math.sin(dLat / 2) +
         Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
         Math.sin(dLng / 2) * Math.sin(dLng / 2)
-    
+
         const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
         // distance in miles:
         return R * c
@@ -56,7 +57,7 @@ function Home(){
 
     useEffect(() => {
         // if location is not requested then return:
-        if(!locationRequested) return 
+        if(!locationRequested) return
         // if we cant get users locations then:
         if(!navigator.geolocation){
             setError('Geolocation not supported!');
@@ -69,7 +70,7 @@ function Home(){
                 const coords = { lat: position.coords.latitude, lng: position.coords.longitude }
                 setLocation(coords)
                 // saving the real gps location separately:
-                setUserRealLocation(coords) 
+                setUserRealLocation(coords)
                 setLoading(false)
             },
             (err) => {
@@ -93,7 +94,7 @@ function Home(){
                 navigator.geolocation.getCurrentPosition(
                     (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
                     // if GPS fails resolve with null with no crash:
-                    () => resolve(null) 
+                    () => resolve(null)
                 )
             })
 
@@ -105,7 +106,7 @@ function Home(){
                 // add this BEFORE the fetch:
                 // console.log('API Key:', import.meta.env.VITE_FOURSQUARE_API_KEY)
                 const res = await fetch(
-                    `http://localhost:3000/api/restaurants?lat=${location.lat}&lng=${location.lng}`
+                    `${import.meta.env.VITE_API_URL}/api/restaurants?lat=${location.lat}&lng=${location.lng}`
                 )
 
                 console.log('Response Status:', res.status)
@@ -152,18 +153,18 @@ function Home(){
             return
         }
 
-        // logged in → save to database!
+        // logged in so save to database:
         const isAlreadySaved = saved.some(r => r.fsq_place_id === restaurant.fsq_place_id)
 
         if(isAlreadySaved) {
             // delete from database:
-            await authFetch(`http://localhost:3000/saved/${restaurant.fsq_place_id}`, {
+            await authFetch(`${import.meta.env.VITE_API_URL}/saved/${restaurant.fsq_place_id}`, {
                 method: 'DELETE'
             })
             setSaved(saved.filter(r => r.fsq_place_id !== restaurant.fsq_place_id))
         } else {
             // save to database:
-            await authFetch('http://localhost:3000/saved', {
+            await authFetch(`${import.meta.env.VITE_API_URL}/saved`, {
                 method: 'POST',
                 body: JSON.stringify({
                     fsq_place_id: restaurant.fsq_place_id,
@@ -185,7 +186,7 @@ function Home(){
         return saved.some(r => r.fsq_place_id === restaurant.fsq_place_id)
     }
 
-    // need to work on this now and if the city is searched it should look for that city and display the results: 
+    // need to work on this now and if the city is searched it should look for that city and display the results:
     const handleCitySelect = async (cityName) => {
 
         // so what is happening is that when the user sets the location then it sets the cityName to that city
@@ -206,7 +207,7 @@ function Home(){
                 }
                 setLocation(coords)
                 // updating user location here as well:
-                setUserRealLocation(coords) 
+                setUserRealLocation(coords)
             },
             (err) => {
                 alert('Please allow location access!')
@@ -223,7 +224,7 @@ function Home(){
             )
             const data = await res.json()
             console.log('Data Recieved:', data)
-            // now get that restaurant data and filter it to fit 
+            // now get that restaurant data and filter it to fit
             if(data.length === 0){
                 alert('City not found!')
                 return
@@ -249,62 +250,103 @@ function Home(){
         return distanceInMiles <= selectedDistance
     })
 
-    if(loading && locationRequested) return <p>Getting your Location... 📍</p>
-    if(error) return <p style={{ color: 'red' }} >{error}</p>
+    if(loading && locationRequested) return <p className="msg-loading">Getting your location… 📍</p>
+    if(error) return <p className="msg-error" style={{ padding: '40px', textAlign: 'center' }}>{error}</p>
 
 
     return (
-    <div>
-        <h1>HalalNearMe 🌙</h1>
+    <div className="page-container">
 
-        <button onClick={() => setIsModalOpen(true)}>
-            🔍 Search a different city
-        </button>
-
+        {/* City search modal */}
         <CitySearchModal
             isOpen={isModalOpen}
             onClose={() => setIsModalOpen(false)}
             onCitySelect={handleCitySelect}
         />
 
-        {/* Changed this into one clean block: */}
+        {/* If no location yet: show the hero + location prompt */}
         {!location && !locationRequested ? (
-            // no location at all so show the prompt
             <LocationPrompt onStart={() => setLocationRequested(true)} />
+
         ) : searchLoading ? (
-            // fetching restaurants so show loading
-            <p>Searching for halal restaurants... 🔍</p>
+            <p className="msg-loading">Searching for halal restaurants… 🔍</p>
+
         ) : (
-            // have results so show them
             <div>
-                {/* we need to implement the sort by distance feature now: */}
-                <div>
+                {/* Top row: city button */}
+                <div className="home-actions">
+                    <span className="home-actions__location">
+                        <span className="home-actions__location-icon">📍</span>
+                        Showing results near your location
+                    </span>
+                    <button className="btn-ghost" onClick={() => setIsModalOpen(true)}>
+                        Search a different city
+                    </button>
+                </div>
+
+                {/* Distance filter pills */}
+                <div className="distance-filter">
                     {distances.map(distance => (
-                        // passing down the distance as prop to its parent element:
-                        // if distance is all then all restaurants should be shown otherwise the distance selected:
-                        <button key={distance} onClick={() => {setSelectedDistance(distance === 'All' ? Infinity : distance)}} >{distance} miles</button>
+                        <button
+                            key={distance}
+                            className={`distance-pill ${selectedDistance === (distance === 'All' ? Infinity : distance) ? 'distance-pill--active' : ''}`}
+                            onClick={() => setSelectedDistance(distance === 'All' ? Infinity : distance)}
+                        >
+                            {distance === 'All' ? 'All distances' : `Within ${distance} mi`}
+                        </button>
                     ))}
                 </div>
-                    
-                
-                {filteredRestaurants.map(restaurant => (
-                    <div key={restaurant.fsq_place_id}>
-                        <h3>{restaurant.name}</h3>
-                        <p>📍 {restaurant.location?.address || 'Address not available'}</p>
-                        <p>📍 {restaurant.location?.postcode || 'Postcode not available'}</p>
-                        <p>📍 {restaurant.location?.locality || 'Locality not available'}</p>
-                        {/* we are going to change this and get miles here: */}
-                        {/* to get the distance from user to restaurant and if the realDistance doesnt exist then convert from meters to miles: */}
-                        <p>🚶 {restaurant.realDistance 
-                            ? `${restaurant.realDistance.toFixed(1)} miles away` 
-                            : `${(restaurant.distance / 1609.34).toFixed(1)} miles away`}
-                        </p>
-                        {restaurant.tel && <p>📞 {restaurant.tel}</p>}
-                        <button onClick={() => toggleSave(restaurant)}>
-                            {isSaved(restaurant) ? '❤️ Saved' : '🤍 Save'}
-                        </button>
+
+                {/* Restaurant cards */}
+                {filteredRestaurants.length === 0 ? (
+                    <div className="home-empty">
+                        <p>No restaurants found at this distance. Try a wider range.</p>
                     </div>
-                ))}
+                ) : (
+                    <div className="restaurant-list">
+                        {filteredRestaurants.map(restaurant => (
+                            <div key={restaurant.fsq_place_id} className="restaurant-card">
+
+                                {/* Name + save button */}
+                                <div className="restaurant-card__header">
+                                    <h3 className="restaurant-card__name">{restaurant.name}</h3>
+                                    <button
+                                        className={`save-btn ${isSaved(restaurant) ? 'save-btn--saved' : ''}`}
+                                        onClick={() => toggleSave(restaurant)}
+                                    >
+                                        {isSaved(restaurant) ? '♥ Saved' : '♡ Save'}
+                                    </button>
+                                </div>
+
+                                {/* Address and meta info */}
+                                <div className="restaurant-card__meta">
+                                    {restaurant.location?.address && (
+                                        <span className="restaurant-card__meta-item">
+                                            <span className="restaurant-card__meta-icon">📍</span>
+                                            {restaurant.location.address}
+                                            {restaurant.location?.locality ? `, ${restaurant.location.locality}` : ''}
+                                            {restaurant.location?.postcode ? ` ${restaurant.location.postcode}` : ''}
+                                        </span>
+                                    )}
+                                    {restaurant.tel && (
+                                        <span className="restaurant-card__meta-item">
+                                            <span className="restaurant-card__meta-icon">📞</span>
+                                            {restaurant.tel}
+                                        </span>
+                                    )}
+                                </div>
+
+                                {/* Distance — highlighted in gold */}
+                                <p className="restaurant-card__distance">
+                                    {restaurant.realDistance
+                                        ? `${restaurant.realDistance.toFixed(1)} miles away`
+                                        : `${(restaurant.distance / 1609.34).toFixed(1)} miles away`}
+                                </p>
+
+                            </div>
+                        ))}
+                    </div>
+                )}
             </div>
         )}
     </div>

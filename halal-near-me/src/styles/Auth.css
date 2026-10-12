@@ -1,0 +1,103 @@
+/* Auth Page Styling: */
+
+/* Full height centred layout for auth pages: */
+.auth-page {
+  min-height: calc(100vh - var(--navbar-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-md);
+}
+
+/* Whiteish card that holds the form: */
+.auth-card {
+  background-color: var(--navy-mid);
+  border: 1px solid var(--navy-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  width: 100%;
+  max-width: 420px;
+}
+
+/* App name above the heading small gold label: */
+.auth-card__brand {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: var(--space-sm);
+  display: block;
+}
+
+.auth-card__title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--offwhite);
+  margin-bottom: var(--space-xl);
+}
+
+/* Each field group label and input stacked: */
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-md);
+}
+
+/* Remember me row: */
+.auth-remember {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.auth-remember input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+/* submit button full width on auth forms: */
+.auth-submit {
+  width: 100%;
+  margin-top: var(--space-md);
+}
+
+/* error message below submit: */
+.auth-error {
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background-color: rgba(232, 83, 74, 0.1);
+  border: 1px solid rgba(232, 83, 74, 0.3);
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+  font-size: var(--text-sm);
+}
+
+/* footer link: */
+.auth-footer {
+  margin-top: var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  text-align: center;
+}
+
+.auth-footer a {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.auth-footer a:hover {
+  color: var(--gold-dim);
+}
+
+/* divider line between checkbox and button */
+.auth-divider {
+  height: 1px;
+  background-color: var(--navy-light);
+  margin: var(--space-lg) 0;
+}

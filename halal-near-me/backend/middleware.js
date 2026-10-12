@@ -1,7 +1,4 @@
 import jwt from 'jsonwebtoken'
-import dotenv from 'dotenv'
-
-dotenv.config()
 
 // this is a middleware with next()
 // checks if token is valid or not and then if the token is valid then pass 
@@ -12,7 +9,6 @@ const authMiddleware = (req,res,next) => {
     // and [1] would get the token rather than the "Bearer" which is [0]
     const token = req.headers.authorization?.split(' ')[1]
 
-    console.log('JSON TOKEN FOR DEVELOPMENT PURPOSES ONLY:', token)
 
     if(!token){
         return res.status(401).json({ error: 'No token provided' })

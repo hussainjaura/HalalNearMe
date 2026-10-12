@@ -1,0 +1,134 @@
+/* Saved page list of bookmarked restaurants: */
+
+.saved-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+/* Page header: title and count badge: */
+.saved-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.saved-header__title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--offwhite);
+}
+
+/* Small count chip for exp: "3 saved": */
+.saved-header__count {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
+  background-color: var(--navy-mid);
+  border: 1px solid var(--navy-light);
+  border-radius: var(--radius-pill);
+  padding: 2px 10px;
+}
+
+/* Empty state: */
+.saved-empty {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-md);
+}
+
+.saved-empty__icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: var(--space-md);
+}
+
+.saved-empty__title {
+  font-size: var(--text-xl);
+  color: var(--offwhite);
+  margin-bottom: var(--space-sm);
+}
+
+.saved-empty__text {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  max-width: 300px;
+  margin: 0 auto var(--space-lg);
+}
+
+/* Saved restaurant cards: */
+.saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.saved-card {
+  background-color: var(--navy-mid);
+  border: 1px solid var(--navy-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  transition: border-color var(--transition);
+}
+
+.saved-card:hover {
+  border-color: var(--navy-light);
+}
+
+/* prevents text overflow: */
+.saved-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.saved-card__name {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--offwhite);
+  margin-bottom: var(--space-sm);
+  /* Truncate very long names */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.saved-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.saved-card__meta-item {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.saved-card__distance {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--gold);
+  margin-top: var(--space-xs);
+}
+
+/* remove button sits on the right: */
+.saved-card__actions {
+  flex-shrink: 0;
+}
+
+@media (max-width: 540px) {
+  .saved-card {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .saved-card__actions {
+    align-self: flex-start;
+  }
+}

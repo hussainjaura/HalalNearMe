@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useApp } from "../context/AppContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import '../styles/Auth.css'
 
 function SignUp(){
 
@@ -41,7 +42,7 @@ function SignUp(){
     setLoading(true)
 
     try{
-      const res = await fetch('http://localhost:3000/auth/register', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -72,43 +73,80 @@ function SignUp(){
     }
 
   }
+
   return(
-    <form onSubmit={handleSubmit}>
-        <input
-        type="text"
-        placeholder="fullName"
-        value={fullName}
-        onChange={(e) => setFullName(e.target.value)}>
-        </input>
-        <input
-        type="email"
-        placeholder="email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}>
-        </input>
-        <input
-        type="password"
-        placeholder="Password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        />
-        <input
-        type="password"
-        placeholder="confirmPassword"
-        value={confirmPassword}
-        onChange={(e) => setConfirmPassword(e.target.value)}>
-        </input>
-        {error && <p style={{color: 'red'}}>{error}</p>}
-        {successMessage && <p style={{color: 'green'}}>{successMessage}</p>}
-        <button type="submit" disabled={loading}>
-              {loading ? 'Creating account...' : 'Sign Up'}
-        </button>
-    </form>
+    <div className="auth-page">
+      <div className="auth-card">
+
+        <span className="auth-card__brand">☽ HalalNearMe</span>
+        <h1 className="auth-card__title">Create an account</h1>
+
+        <form onSubmit={handleSubmit}>
+
+          <div className="auth-field">
+            <label className="form-label" htmlFor="fullName">Full name</label>
+            <input
+              id="fullName"
+              className="input"
+              type="text"
+              placeholder="Your full name"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+            />
+          </div>
+
+          <div className="auth-field">
+            <label className="form-label" htmlFor="email">Email</label>
+            <input
+              id="email"
+              className="input"
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+
+          <div className="auth-field">
+            <label className="form-label" htmlFor="password">Password</label>
+            <input
+              id="password"
+              className="input"
+              type="password"
+              placeholder="Choose a password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
+
+          <div className="auth-field">
+            <label className="form-label" htmlFor="confirmPassword">Confirm password</label>
+            <input
+              id="confirmPassword"
+              className="input"
+              type="password"
+              placeholder="Repeat your password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+            />
+          </div>
+
+          {error && <div className="auth-error">{error}</div>}
+          {successMessage && <p style={{ color: 'var(--success)', fontSize: 'var(--text-sm)', marginTop: '8px' }}>{successMessage}</p>}
+
+          <button className="btn-primary auth-submit" type="submit" disabled={loading}>
+            {loading ? 'Creating account…' : 'Create account'}
+          </button>
+
+        </form>
+
+        <p className="auth-footer">
+          Already have an account? <Link to="/signin">Sign in</Link>
+        </p>
+
+      </div>
+    </div>
   )
-
-
 }
-
-
 
 export default SignUp;

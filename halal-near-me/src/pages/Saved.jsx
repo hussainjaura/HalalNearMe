@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 import { useApp } from "../context/AppContext";
+import '../styles/Saved.css'
 
 function Saved() {
 
@@ -14,8 +16,8 @@ function Saved() {
 
         // fetch from the database when user logs in:
         const fetchSaved = async () => {
-            try {   
-                const res = await authFetch('http://localhost:3000/saved')
+            try {
+                const res = await authFetch(`${import.meta.env.VITE_API_URL}/saved`)
                 const data = await res.json()
                 setSaved(data.restaurants || [])
                 setLoading(false)
@@ -33,7 +35,7 @@ function Saved() {
     // to remove restaurants:
     const removeRestaurant = async (fsq_place_id) => {
         // remove from database:
-        await authFetch(`http://localhost:3000/saved/${fsq_place_id}`, {
+        await authFetch(`${import.meta.env.VITE_API_URL}/saved/${fsq_place_id}`, {
             method: 'DELETE'
         })
         setSaved(saved.filter(r => r.fsq_place_id !== fsq_place_id))
@@ -41,25 +43,76 @@ function Saved() {
 
 
 
-    if (loading) return <p>Loading saved restaurants...</p>
-    if (error) return <p style={{color: 'red'}}>{error}</p>
+    if (loading) return <p className="msg-loading">Loading your saved places…</p>
+    if (error) return <p className="msg-error" style={{ padding: '40px', textAlign: 'center' }}>{error}</p>
 
 
     return (
-        <div>
-            <h1>Saved Restaurants 🌙</h1>
+        <div className="saved-page">
 
-            {saved?.length === 0 && (<p>No saved restaurants yet! Go save some! ❤️</p>)}
-            {saved.map(restaurant => (
-                <div key={restaurant.fsq_place_id}>
-                    <h3>{restaurant.name}</h3>
-                    <p>📍 {restaurant.address || 'Address not available'}</p>
-                    <p>📍 {restaurant.postcode || 'Postcode not available'}</p>
-                    <p>📍 {restaurant.locality || 'Locality not available'}</p>
-                    {restaurant.phone && <p>📞 {restaurant.phone}</p>}
-                    <button onClick={() => removeRestaurant(restaurant.fsq_place_id)} >❤️ Remove</button>
+            {/* Page heading and count badge: */}
+            <div className="saved-header">
+                <h1 className="saved-header__title">Saved places</h1>
+                {saved.length > 0 && (
+                    <span className="saved-header__count">{saved.length} saved</span>
+                )}
+            </div>
+
+            {/* Empty state: */}
+            {saved?.length === 0 && (
+                <div className="saved-empty">
+                    <span className="saved-empty__icon">♡</span>
+                    <h2 className="saved-empty__title">Nothing saved yet</h2>
+                    <p className="saved-empty__text">
+                        Tap the save button on any restaurant to keep it here for later.
+                    </p>
+                    <Link to="/">
+                        <button className="btn-primary">Find halal restaurants</button>
+                    </Link>
                 </div>
-            ))}
+            )}
+
+            {/* saved restaurant cards: */}
+            <div className="saved-list">
+                {saved.map(restaurant => (
+                    <div key={restaurant.fsq_place_id} className="saved-card">
+
+                        {/* Left: restaurant info */}
+                        <div className="saved-card__info">
+                            <h3 className="saved-card__name">{restaurant.name}</h3>
+                            <div className="saved-card__meta">
+                                {restaurant.address && (
+                                    <span className="saved-card__meta-item">
+                                        📍 {restaurant.address}
+                                        {restaurant.locality ? `, ${restaurant.locality}` : ''}
+                                        {restaurant.postcode ? ` ${restaurant.postcode}` : ''}
+                                    </span>
+                                )}
+                                {restaurant.phone && (
+                                    <span className="saved-card__meta-item">
+                                        📞 {restaurant.phone}
+                                    </span>
+                                )}
+                            </div>
+                            {restaurant.distance && (
+                                <p className="saved-card__distance">{restaurant.distance} miles away (when saved)</p>
+                            )}
+                        </div>
+
+                        {/* remove button: */}
+                        <div className="saved-card__actions">
+                            <button
+                                className="btn-danger"
+                                onClick={() => removeRestaurant(restaurant.fsq_place_id)}
+                            >
+                                Remove
+                            </button>
+                        </div>
+
+                    </div>
+                ))}
+            </div>
+
         </div>
     )
 }
