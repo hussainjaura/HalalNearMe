@@ -104,11 +104,15 @@ function Home(){
             try {
                 // fetch url
                 // add this BEFORE the fetch:
-                // console.log('API Key:', import.meta.env.VITE_FOURSQUARE_API_KEY)
                 const res = await fetch(
                     `${import.meta.env.VITE_API_URL}/api/restaurants?lat=${location.lat}&lng=${location.lng}`
                 )
 
+                if(!res.ok){
+                    setError('Restaurant search is temporarily unavailable!')
+                    setSearchLoading(false)
+                    return
+                }
                 console.log('Response Status:', res.status)
 
                 const data = await res.json();

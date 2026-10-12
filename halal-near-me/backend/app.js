@@ -46,6 +46,11 @@ app.get('/api/restaurants', async (req, res) => {
         )
 
         const data = await response.json()
+
+        if (!response.ok) {
+            console.log('Foursquare error:', response.status, data)
+            return res.status(502).json({ error: 'Restaurant search is temporarily unavailable' })
+        }
         res.json(data)
 
     } catch(err) {
