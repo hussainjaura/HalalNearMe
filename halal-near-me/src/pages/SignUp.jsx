@@ -78,7 +78,11 @@ function SignUp(){
     <div className="auth-page">
       <div className="auth-card">
 
-        <span className="auth-card__brand">☽ HalalNearMe</span>
+        <span className="auth-card__brand">
+          {/* Ive changed the logo design: */}
+          <img src="/moon.png" alt="" className="auth-card__brand-moon" />
+          HalalNearMe
+        </span>
         <h1 className="auth-card__title">Create an account</h1>
 
         <form onSubmit={handleSubmit}>

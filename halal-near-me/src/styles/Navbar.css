@@ -35,6 +35,13 @@
   z-index: 101;
 }
 
+.navbar__brand-moon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
 .navbar__brand-dot {
   color: var(--gold);
 }

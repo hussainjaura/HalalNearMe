@@ -44,7 +44,9 @@ function Navigation(){
 
           {/* Brand / logo */}
           <Link to="/" className="navbar__brand" onClick={closeDrawer}>
-            ☽ HalalNearMe<span className="navbar__brand-dot">.</span>
+          {/* new brand logo: */}
+            <img src="/moon.png" alt="" className="navbar__brand-moon" />
+            HalalNearMe<span className="navbar__brand-dot">.</span>
           </Link>
 
           {/* Desktop links — hidden on mobile */}
@@ -131,7 +133,10 @@ function Footer(){
     <footer className="footer">
       <div className="footer__inner">
         <div>
-          <div className="footer__brand">☽ HalalNearMe.</div>
+          <div className="footer__brand">
+            <img src="/moon.png" alt="" className="footer__brand-moon" />
+            HalalNearMe.
+          </div>
           <div className="footer__tagline">Find halal spots near you, anywhere in the UK.</div>
         </div>
         <ul className="footer__links">

@@ -21,10 +21,19 @@
 
 /* App name above the heading small gold label: */
 .auth-card__brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--gold);
   margin-bottom: var(--space-sm);
+}
+
+.auth-card__brand-moon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
   display: block;
 }
 

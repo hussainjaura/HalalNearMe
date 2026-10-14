@@ -69,7 +69,11 @@ function SignIn() {
         <div className="auth-page">
             <div className="auth-card">
 
-                <span className="auth-card__brand">☽ HalalNearMe</span>
+                <span className="auth-card__brand">
+                    {/* Ive changed the logo design to make it look more professional: */}
+                    <img src="/moon.png" alt="" className="auth-card__brand-moon" />
+                    HalalNearMe
+                </span>
                 <h1 className="auth-card__title">Sign in</h1>
 
                 <form onSubmit={handleSubmit}>

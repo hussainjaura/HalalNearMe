@@ -32,7 +32,7 @@ function About(){
             {/* Three feature cards: */}
             <div className="about-features">
                 <div className="about-feature">
-                    <span className="about-feature__icon">📍</span>
+                    <img src="/location.png" alt="Near you" className="about-feature__icon-img" />
                     <h3 className="about-feature__title">Near you</h3>
                     <p className="about-feature__text">
                         Uses your GPS to show halal spots within walking or driving distance,
@@ -40,7 +40,7 @@ function About(){
                     </p>
                 </div>
                 <div className="about-feature">
-                    <span className="about-feature__icon">🔍</span>
+                    <img src="/city.png" alt="Any city" className="about-feature__icon-img" />
                     <h3 className="about-feature__title">Any city</h3>
                     <p className="about-feature__text">
                         Travelling or planning ahead? Search any UK city and get results
@@ -48,7 +48,7 @@ function About(){
                     </p>
                 </div>
                 <div className="about-feature">
-                    <span className="about-feature__icon">♡</span>
+                    <img src="/saved.png" alt="Save favourites" className="about-feature__icon-img" />
                     <h3 className="about-feature__title">Save favourites</h3>
                     <p className="about-feature__text">
                         Sign in to save places you love. Your list is stored securely and
