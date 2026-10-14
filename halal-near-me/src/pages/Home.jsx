@@ -103,7 +103,6 @@ function Home(){
 
             try {
                 // fetch url
-                // add this BEFORE the fetch:
                 const res = await fetch(
                     `${import.meta.env.VITE_API_URL}/api/restaurants?lat=${location.lat}&lng=${location.lng}`
                 )
