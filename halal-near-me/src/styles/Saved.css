@@ -38,9 +38,12 @@
 }
 
 .saved-empty__icon {
-  font-size: 48px;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
   display: block;
-  margin-bottom: var(--space-md);
+  margin: 0 auto var(--space-lg);
+  opacity: 0.85;
 }
 
 .saved-empty__title {

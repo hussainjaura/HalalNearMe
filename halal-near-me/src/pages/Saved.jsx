@@ -61,7 +61,7 @@ function Saved() {
             {/* Empty state: */}
             {saved?.length === 0 && (
                 <div className="saved-empty">
-                    <span className="saved-empty__icon">♡</span>
+                    <img src="/saved.png" alt="" className="saved-empty__icon" />
                     <h2 className="saved-empty__title">Nothing saved yet</h2>
                     <p className="saved-empty__text">
                         Tap the save button on any restaurant to keep it here for later.
