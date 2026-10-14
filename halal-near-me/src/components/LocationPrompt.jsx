@@ -8,7 +8,7 @@ function LocationPrompt({ onStart }){
                 We'll use your location to show you the closest halal spots. Nothing is stored.
             </p>
             <div className="location-prompt">
-                <span className="location-prompt__icon">📍</span>
+                <img src="/location.png" alt="" className="location-prompt__icon" />
                 <h2 className="location-prompt__title">Find Halal Near Me</h2>
                 <p className="location-prompt__text">
                     Tap below and we'll ask for your location, then show you halal restaurants nearby.

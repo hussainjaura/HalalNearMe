@@ -234,9 +234,11 @@
 }
 
 .location-prompt__icon {
-  font-size: 40px;
-  margin-bottom: var(--space-md);
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
   display: block;
+  margin: 0 auto var(--space-md);
 }
 
 .location-prompt__title {

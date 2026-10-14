@@ -108,6 +108,9 @@ function Home(){
                 )
 
                 if(!res.ok){
+                    const errBody = await res.text()
+                    console.log('Backend error response:', errBody)
+                    console.log(res)
                     setError('Restaurant search is temporarily unavailable!')
                     setSearchLoading(false)
                     return
