@@ -44,8 +44,6 @@ function SignIn() {
 
             const data = await res.json();
 
-            console.log('Login details from SignIN.jsx:', data)
-
             // check for error:
             if(data.error){
                 setError(data.error)

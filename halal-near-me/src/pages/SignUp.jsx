@@ -52,7 +52,6 @@ function SignUp(){
 
 
       const data = await res.json();
-      console.log('data recieved for Register:', data)
 
       if(data.error){
         setError(data.error)

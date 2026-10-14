@@ -109,16 +109,12 @@ function Home(){
 
                 if(!res.ok){
                     const errBody = await res.text()
-                    console.log('Backend error response:', errBody)
-                    console.log(res)
                     setError('Restaurant search is temporarily unavailable!')
                     setSearchLoading(false)
                     return
                 }
-                console.log('Response Status:', res.status)
 
                 const data = await res.json();
-                console.log('Data Recieved:', data)
 
                 // after fetching now we wanna have the distance from the user locations to the restaurant:
                 const resultsWithDistance = (data.results || []).map(restaurant => {
@@ -170,7 +166,7 @@ function Home(){
             setSaved(saved.filter(r => r.fsq_place_id !== restaurant.fsq_place_id))
         } else {
             // save to database:
-            await authFetch(`${import.meta.env.VITE_API_URL}/saved`, {
+            const saveRes = await authFetch(`${import.meta.env.VITE_API_URL}/saved`, {
                 method: 'POST',
                 body: JSON.stringify({
                     fsq_place_id: restaurant.fsq_place_id,
@@ -183,7 +179,10 @@ function Home(){
                     distance: restaurant.realDistance ? parseFloat(restaurant.realDistance.toFixed(2)) : parseFloat((restaurant.distance / 1609.34).toFixed(2))
                 })
             })
-            setSaved([...saved, restaurant])
+            const saveData = await saveRes.json()
+            if(saveRes.ok) {
+                setSaved([...saved, restaurant])
+            }
         }
     }
 
@@ -229,7 +228,6 @@ function Home(){
             `https://nominatim.openstreetmap.org/search?q=${cityName}&format=json&limit=1`
             )
             const data = await res.json()
-            console.log('Data Recieved:', data)
             // now get that restaurant data and filter it to fit
             if(data.length === 0){
                 alert('City not found!')
@@ -248,10 +246,8 @@ function Home(){
     }
 
     // filtered restaurants for users to select from the distance filter:
-    console.log('restaurants state:', restaurants.length)
     const filteredRestaurants = restaurants.filter(r => {
         const distanceInMiles = r.distance / 1609.34
-        console.log('distance in miles:', distanceInMiles, 'selected:', selectedDistance)
 
         return distanceInMiles <= selectedDistance
     })
