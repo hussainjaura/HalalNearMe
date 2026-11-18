@@ -180,6 +180,7 @@ function Home(){
                 })
             })
             const saveData = await saveRes.json()
+            console.log('Save response status:', saveRes.status, saveData)
             if(saveRes.ok) {
                 setSaved([...saved, restaurant])
             }
