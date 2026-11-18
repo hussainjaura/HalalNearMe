@@ -180,7 +180,6 @@ function Home(){
                 })
             })
             const saveData = await saveRes.json()
-            console.log('Save response status:', saveRes.status, saveData)
             if(saveRes.ok) {
                 setSaved([...saved, restaurant])
             }
@@ -300,7 +299,7 @@ function Home(){
                     ))}
                 </div>
 
-                {/* Restaurant cards */}
+                {/* restaurant cards */}
                 {filteredRestaurants.length === 0 ? (
                     <div className="home-empty">
                         <p>No restaurants found at this distance. Try a wider range.</p>
@@ -310,18 +309,20 @@ function Home(){
                         {filteredRestaurants.map(restaurant => (
                             <div key={restaurant.fsq_place_id} className="restaurant-card">
 
-                                {/* Name + save button */}
+                                {/* name and save button: */}
                                 <div className="restaurant-card__header">
                                     <h3 className="restaurant-card__name">{restaurant.name}</h3>
+                                    {/* icon-only heart button, fills gold when saved: */}
                                     <button
                                         className={`save-btn ${isSaved(restaurant) ? 'save-btn--saved' : ''}`}
                                         onClick={() => toggleSave(restaurant)}
+                                        aria-label={isSaved(restaurant) ? 'Unsave restaurant' : 'Save restaurant'}
                                     >
-                                        {isSaved(restaurant) ? '♥ Saved' : '♡ Save'}
+                                        {isSaved(restaurant) ? '♥' : '♡'}
                                     </button>
                                 </div>
 
-                                {/* Address and meta info */}
+                                {/* address and meta info: */}
                                 <div className="restaurant-card__meta">
                                     {restaurant.location?.address && (
                                         <span className="restaurant-card__meta-item">
@@ -339,12 +340,12 @@ function Home(){
                                     )}
                                 </div>
 
-                                {/* Distance — highlighted in gold */}
-                                <p className="restaurant-card__distance">
-                                    {restaurant.realDistance
-                                        ? `${restaurant.realDistance.toFixed(1)} miles away`
-                                        : `${(restaurant.distance / 1609.34).toFixed(1)} miles away`}
-                                </p>
+                                {/* distance pill badge in gold: */}
+                                <span className="restaurant-card__distance">
+                                    📍 {restaurant.realDistance
+                                        ? `${restaurant.realDistance.toFixed(1)} mi away`
+                                        : `${(restaurant.distance / 1609.34).toFixed(1)} mi away`}
+                                </span>
 
                             </div>
                         ))}
