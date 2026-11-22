@@ -105,10 +105,11 @@
   color: var(--gold);
 }
 
-/* Restaurant List: */
+/* Restaurant List - two column grid on desktop, single on mobile: */
 .restaurant-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  /* two equal columns side by side on desktop: */
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--space-md);
 }
 
@@ -274,8 +275,13 @@
   margin-right: auto;
 }
 
-/* Responsive: */
-@media (max-width: 600px) {
+/* responsiveness for smaller screens: */
+@media (max-width: 700px) {
+  /* single column on mobile so cards have full width: */
+  .restaurant-list {
+    grid-template-columns: 1fr;
+  }
+
   .restaurant-card__header {
     flex-direction: column;
     gap: var(--space-sm);
@@ -283,5 +289,168 @@
 
   .save-btn {
     align-self: flex-start;
+  }
+}
+
+/* this is where we implement the Hero sections redesign: */
+/* Full screen hero wrapper with a subtle radial glow behind it: */
+.location-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* fills the viewport below the navbar: */
+  min-height: calc(100vh - var(--navbar-height));
+  text-align: center;
+  padding: var(--space-xl) var(--space-md);
+  /* decorative radial glow behind the hero so it feels premium: */
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 30%, rgba(201, 168, 76, 0.07) 0%, transparent 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* faint crescent watermark sitting top right as decoration: */
+.location-hero__crescent {
+  position: absolute;
+  top: -40px;
+  right: -20px;
+  font-size: 220px;
+  line-height: 1;
+  opacity: 0.04;
+  /* stops it from capturing pointer events: */
+  pointer-events: none;
+  user-select: none;
+}
+
+
+.location-hero__eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+
+/* large responsive headline: */
+.location-hero__title {
+  font-size: clamp(var(--text-3xl), 6vw, 56px);
+  font-weight: 700;
+  color: var(--offwhite);
+  line-height: 1.1;
+  max-width: 600px;
+  margin-bottom: var(--space-md);
+}
+
+/* gradient gold highlight on the word "Halal": */
+.location-hero__title .hero-gold {
+  background: linear-gradient(135deg, #E8C96A 0%, var(--gold) 50%, #A8893C 100%);
+  /* clip the gradient to the text shape: */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.location-hero__sub {
+  font-size: var(--text-base);
+  color: var(--muted);
+  max-width: 400px;
+  line-height: 1.65;
+  margin-bottom: var(--space-xl);
+}
+
+/* CTA card that wraps the button with a soft background: */
+.location-hero__card {
+  background-color: var(--navy-mid);
+  border: 1px solid var(--navy-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  /* subtle gold tint on the top edge of the card: */
+  box-shadow:
+    0 0 0 1px rgba(201, 168, 76, 0.08),
+    0 8px 32px rgba(0, 0, 0, 0.35);
+  max-width: 380px;
+  width: 100%;
+}
+
+/* location icon in the card: */
+.location-hero__icon {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  opacity: 0.9;
+}
+
+/* card tagline: */
+.location-hero__card-title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--offwhite);
+  margin: 0;
+}
+
+/* card helper text: */
+.location-hero__card-text {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  text-align: center;
+  max-width: 280px;
+  margin: 0;
+}
+
+/* bigger CTA button, full width inside the card: */
+.location-hero__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  width: 100%;
+  background-color: var(--gold);
+  color: var(--navy-deep);
+  font-family: inherit;
+  font-size: var(--text-base);
+  font-weight: 700;
+  /* taller padding makes it feel like a real CTA: */
+  padding: 14px var(--space-xl);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  letter-spacing: 0.2px;
+}
+
+.location-hero__cta:hover {
+  background-color: var(--gold-dim);
+  /* lift effect on hover: */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201, 168, 76, 0.3);
+}
+
+.location-hero__cta:active {
+  transform: scale(0.98);
+}
+
+/* trust note below the button: */
+.location-hero__trust {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+@media (max-width: 480px) {
+  .location-hero__crescent {
+    font-size: 140px;
+    top: -20px;
+    right: -10px;
+  }
+
+  .location-hero__card {
+    padding: var(--space-lg);
   }
 }

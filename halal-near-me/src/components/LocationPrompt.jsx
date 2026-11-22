@@ -1,22 +1,42 @@
 // LocationPrompt shown when user hasn't granted location yet:
 function LocationPrompt({ onStart }){
     return(
-        <div className="home-hero">
-            <p className="home-hero__eyebrow">Halal food near you</p>
-            <h1 className="home-hero__title">Find halal restaurants wherever you are</h1>
-            <p className="home-hero__sub">
+        // full-screen hero section with radial glow background:
+        <div className="location-hero">
+
+            {/* decorative crescent watermark top right: */}
+            <span className="location-hero__crescent" aria-hidden="true">☽</span>
+
+            {/* eyebrow label: */}
+            <p className="location-hero__eyebrow">Halal food near you</p>
+
+            {/* big headline with gradient on "Halal": */}
+            <h1 className="location-hero__title">
+                Find <span className="hero-gold">Halal</span> restaurants<br />wherever you are
+            </h1>
+
+        
+            <p className="location-hero__sub">
                 We'll use your location to show you the closest halal spots. Nothing is stored.
             </p>
-            <div className="location-prompt">
-                <img src="/location.png" alt="" className="location-prompt__icon" />
-                <h2 className="location-prompt__title">Find Halal Near Me</h2>
-                <p className="location-prompt__text">
+
+            {/* cta card wrapping the action button: */}
+            <div className="location-hero__card">
+                <img src="/location.png" alt="" className="location-hero__icon" />
+                <h2 className="location-hero__card-title">Find Halal Near Me</h2>
+                <p className="location-hero__card-text">
                     Tap below and we'll ask for your location, then show you halal restaurants nearby.
                 </p>
-                <button className="btn-primary" onClick={onStart}>
-                    Tap to start
+
+                {/* bigger, full-width cta button: */}
+                <button className="location-hero__cta" onClick={onStart}>
+                    📍 Share my location
                 </button>
+
+                {/* reassurance line under the button: */}
+                <span className="location-hero__trust">Your location is never stored or shared.</span>
             </div>
+
         </div>
     )
 }
