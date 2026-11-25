@@ -1,57 +1,68 @@
-/* Auth Page Styling: */
+/* auth pages - sign in and sign up both use this: */
 
-/* Full height centred layout for auth pages: */
+/* this centers the form vertically in the viewport: */
 .auth-page {
   min-height: calc(100vh - var(--navbar-height));
   display: flex;
   align-items: center;
   justify-content: center;
+  /* slightly grey background so the white card pops: */
+  background-color: var(--bg-subtle);
   padding: var(--space-xl) var(--space-md);
 }
 
-/* Whiteish card that holds the form: */
+/* the white card that wraps the form: */
 .auth-card {
-  background-color: var(--navy-mid);
-  border: 1px solid var(--navy-light);
-  border-radius: var(--radius-lg);
-  padding: var(--space-xl);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl) var(--space-xl);
   width: 100%;
   max-width: 420px;
+  box-shadow: var(--shadow-md);
 }
 
-/* App name above the heading small gold label: */
+/* small green brand label at the top of the card: */
 .auth-card__brand {
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--gold);
-  margin-bottom: var(--space-sm);
+  color: var(--accent);
+  margin-bottom: var(--space-md);
 }
 
 .auth-card__brand-moon {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   object-fit: contain;
   display: block;
 }
 
+/* the main heading like "welcome back" or "create account": */
 .auth-card__title {
   font-size: var(--text-2xl);
   font-weight: 700;
-  color: var(--offwhite);
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+/* this sub-line sits below the title for context: */
+.auth-card__subtitle {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
   margin-bottom: var(--space-xl);
 }
 
-/* Each field group label and input stacked: */
+/* each field is a label stacked above an input: */
 .auth-field {
   display: flex;
   flex-direction: column;
   margin-bottom: var(--space-md);
 }
 
-/* Remember me row: */
+/* remember me checkbox row: */
 .auth-remember {
   display: flex;
   align-items: center;
@@ -59,54 +70,65 @@
   margin-top: var(--space-sm);
   margin-bottom: var(--space-lg);
   font-size: var(--text-sm);
-  color: var(--muted);
+  color: var(--text-muted);
   cursor: pointer;
 }
 
 .auth-remember input[type="checkbox"] {
   width: 16px;
   height: 16px;
-  accent-color: var(--gold);
+  accent-color: var(--accent);
   cursor: pointer;
 }
 
-/* submit button full width on auth forms: */
+/* submit button takes full width because its the main action: */
 .auth-submit {
   width: 100%;
   margin-top: var(--space-md);
+  /* making it a bit taller than normal buttons on forms: */
+  padding: 12px var(--space-lg) !important;
+  font-size: var(--text-base) !important;
 }
 
-/* error message below submit: */
+/* this shows below the form if login fails: */
 .auth-error {
   margin-top: var(--space-md);
   padding: var(--space-sm) var(--space-md);
-  background-color: rgba(232, 83, 74, 0.1);
-  border: 1px solid rgba(232, 83, 74, 0.3);
-  border-radius: var(--radius-sm);
+  background-color: var(--danger-light);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-md);
   color: var(--danger);
   font-size: var(--text-sm);
 }
 
-/* footer link: */
+/* the link at the bottom like "dont have an account? sign up": */
 .auth-footer {
   margin-top: var(--space-lg);
   font-size: var(--text-sm);
-  color: var(--muted);
+  color: var(--text-muted);
   text-align: center;
 }
 
 .auth-footer a {
-  color: var(--gold);
-  font-weight: 500;
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .auth-footer a:hover {
-  color: var(--gold-dim);
+  color: var(--accent-hover);
 }
 
-/* divider line between checkbox and button */
+/* horizontal divider line between sections: */
 .auth-divider {
   height: 1px;
-  background-color: var(--navy-light);
+  background-color: var(--border);
   margin: var(--space-lg) 0;
+}
+
+/* on small screens the card fills the screen: */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+  }
 }

@@ -1,11 +1,14 @@
-/* Footer section: Sits at bottom of every page: */
+/* footer that sits at the bottom of every page: */
 
 .footer {
-  border-top: 1px solid var(--navy-light);
+  /* the border separates footer from page content: */
+  border-top: 1px solid var(--border);
   margin-top: var(--space-2xl);
-  padding: var(--space-xl) var(--space-md);
+  padding: var(--space-xl) var(--space-lg);
+  background-color: var(--bg-subtle);
 }
 
+/* inner div limits the width to match the rest of the layout: */
 .footer__inner {
   max-width: 1100px;
   margin: 0 auto;
@@ -16,28 +19,37 @@
   gap: var(--space-md);
 }
 
+/* brand name on the left of the footer: */
 .footer__brand {
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--offwhite);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
 }
 
 .footer__brand-moon {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   object-fit: contain;
   display: block;
 }
 
-.footer__tagline {
-  font-size: var(--text-xs);
-  color: var(--muted);
-  margin-top: 2px;
+/* the dot is green to match the accent: */
+.footer__brand-dot {
+  color: var(--accent);
 }
 
+/* little tagline under the brand name: */
+.footer__tagline {
+  font-size: var(--text-xs);
+  color: var(--text-faint);
+  margin-top: 3px;
+}
+
+/* nav links on the right: */
 .footer__links {
   display: flex;
   gap: var(--space-lg);
@@ -46,25 +58,32 @@
 
 .footer__links a {
   font-size: var(--text-sm);
-  color: var(--muted);
+  color: var(--text-muted);
   transition: color var(--transition);
 }
 
 .footer__links a:hover {
-  color: var(--offwhite);
+  color: var(--text-primary);
 }
 
+/* copyright line at the very bottom: */
 .footer__copy {
   width: 100%;
-  font-size: var(--text-xs);
-  color: var(--muted);
-  margin-top: var(--space-md);
+  max-width: 1100px;
+  margin: var(--space-md) auto 0;
   padding-top: var(--space-md);
-  border-top: 1px solid var(--navy-light);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-xs);
+  color: var(--text-faint);
   text-align: center;
 }
 
-@media (max-width: 540px) {
+/* on mobile the footer stacks: */
+@media (max-width: 600px) {
+  .footer {
+    padding: var(--space-lg) var(--space-md);
+  }
+
   .footer__inner {
     flex-direction: column;
     align-items: flex-start;

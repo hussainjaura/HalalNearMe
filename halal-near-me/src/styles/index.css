@@ -1,40 +1,65 @@
-/* Global Styles for my app the design system is with these colors: deep navy base, warm gold accent, Inter font
-  all colours defined as CSS variables for easy theming */
+/* this is the global design system, everything lives here as tokens so changing
+   one variable updates the whole site - learned this is way cleaner than
+   hardcoding hex values everywhere: */
 
-
-
-/* google font import:*/
+/* bringing in inter from google fonts, its what most serious apps use: */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-/* CSS Custom Properties:*/
+/* all my css variables live here: */
 :root {
-  /* Core palette: */
-  --navy-deep:    #0F1B2D;
-  --navy-mid:     #1A2E45; 
-  --navy-light:   #243B55;
-  --gold:         #C9A84C; 
-  --gold-dim:     #A8893C;  
-  --offwhite:     #F5F0E8;
-  --muted:        #6B8CAE; 
-  --danger:       #E8534A;  
-  --danger-dim:   #C44039; 
-  --success:      #3DAA6E;  
 
-  /* Spacing scale: */
+  /* i switched the whole palette to light/white theme because the navy thing
+     was looking too much like a template, this feels way more professional now: */
+  --bg:           #ffffff;
+  --bg-subtle:    #f8f9fa;
+  --bg-raised:    #f1f3f5;
+
+  /* this is the surface for cards, modals etc: */
+  --surface:      #ffffff;
+  --surface-hover: #f8f9fa;
+
+  /* borders, pretty subtle so they dont dominate: */
+  --border:       #e9ecef;
+  --border-mid:   #dee2e6;
+  --border-strong: #ced4da;
+
+  /* text hierarchy: */
+  --text-primary:   #111827;
+  --text-secondary: #374151;
+  --text-muted:     #6b7280;
+  --text-faint:     #9ca3af;
+
+  /* i kept green as the accent because it feels fresh and professional,
+     not gold because gold was making it look like a kebab shop loyalty card: */
+  --accent:         #16a34a;
+  --accent-hover:   #15803d;
+  --accent-light:   #f0fdf4;
+  --accent-border:  #bbf7d0;
+  --accent-text:    #166534;
+
+  /* keeping danger and success as standard: */
+  --danger:         #dc2626;
+  --danger-light:   #fef2f2;
+  --danger-border:  #fecaca;
+  --success:        #16a34a;
+
+  /* spacing scale, i use these everywhere so layout is consistent: */
   --space-xs:   4px;
   --space-sm:   8px;
   --space-md:   16px;
   --space-lg:   24px;
   --space-xl:   40px;
   --space-2xl:  64px;
+  --space-3xl:  96px;
 
-  /* Border radius: */
-  --radius-sm:  6px;
-  --radius-md:  10px;
-  --radius-lg:  16px;
+  /* border radius: */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
   --radius-pill: 100px;
 
-  /* Typography scale: */
+  /* typography scale: */
   --text-xs:    12px;
   --text-sm:    14px;
   --text-base:  16px;
@@ -44,14 +69,20 @@
   --text-3xl:   36px;
   --text-4xl:   48px;
 
-  /* Transitions: */
-  --transition: 200ms ease;
+  /* this controls all my transitions in one place: */
+  --transition: 150ms ease;
+  --transition-slow: 280ms ease;
 
-  /* Navbar height used to offset page content: */
-  --navbar-height: 64px;
+  /* navbar height so i can offset content below it correctly: */
+  --navbar-height: 60px;
+
+  /* shadow tokens, using these instead of random box-shadow values: */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg:  0 10px 30px rgba(0,0,0,0.1), 0 4px 10px rgba(0,0,0,0.05);
 }
 
-/* Reset: */
+/* reset, always do this so browsers dont add weird margins: */
 *,
 *::before,
 *::after {
@@ -60,33 +91,34 @@
   padding: 0;
 }
 
-/* Base: */
 html {
   font-size: var(--text-base);
   scroll-behavior: smooth;
+  /* this makes text look sharper on mac: */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  /* dark navy background covers the whole page: */
-  background-color: var(--navy-deep);
-  color: var(--offwhite);
-  font-family: 'Inter', system-ui, sans-serif;
+  /* white background now instead of that dark navy: */
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-weight: 400;
   line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
   min-height: 100vh;
 }
 
-/* offset content below the fixed navbar: */
+/* pushing content down below the fixed navbar: */
 #root {
   padding-top: var(--navbar-height);
 }
 
-/* Typography: */
+/* heading defaults, i override per component usually: */
 h1, h2, h3, h4 {
   font-weight: 700;
   line-height: 1.2;
-  color: var(--offwhite);
+  color: var(--text-primary);
 }
 
 h1 { font-size: var(--text-3xl); }
@@ -95,50 +127,51 @@ h3 { font-size: var(--text-xl); }
 h4 { font-size: var(--text-lg); }
 
 p {
-  color: var(--muted);
+  color: var(--text-muted);
   line-height: 1.65;
 }
 
 a {
-  color: var(--gold);
+  color: var(--accent);
   text-decoration: none;
   transition: color var(--transition);
 }
 
 a:hover {
-  color: var(--gold-dim);
+  color: var(--accent-hover);
 }
 
-/* focus ring keyboard accessibility: */
+/* this makes keyboard navigation visible, important for accessibility: */
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
 
-/* Buttons: */
 
-/* primary button gold fill: */
+/* this is the main cta button, green fill with dark text: */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
-  background-color: var(--gold);
-  color: var(--navy-deep);
+  background-color: var(--accent);
+  color: #ffffff;
   font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 600;
   padding: 10px var(--space-lg);
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: background-color var(--transition), transform var(--transition);
+  transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
   white-space: nowrap;
+  letter-spacing: 0.1px;
 }
 
 .btn-primary:hover {
-  background-color: var(--gold-dim);
+  background-color: var(--accent-hover);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
 }
 
 .btn-primary:active {
@@ -150,30 +183,31 @@ a:hover {
   cursor: not-allowed;
 }
 
-/* ghost button outlined: */
+/* this is for secondary actions like cancel, search different city etc: */
 .btn-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
   background-color: transparent;
-  color: var(--offwhite);
+  color: var(--text-secondary);
   font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 500;
-  padding: 10px var(--space-lg);
-  border: 1px solid var(--navy-light);
-  border-radius: var(--radius-sm);
+  padding: 9px var(--space-md);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: border-color var(--transition), color var(--transition);
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
 }
 
 .btn-ghost:hover {
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--border-strong);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
 }
 
-/* danger button: */
+/* danger button for delete actions: */
 .btn-danger {
   display: inline-flex;
   align-items: center;
@@ -184,56 +218,61 @@ a:hover {
   font-size: var(--text-sm);
   font-weight: 500;
   padding: 8px 14px;
-  border: 1px solid var(--danger);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: background-color var(--transition);
+  transition: background-color var(--transition), border-color var(--transition);
 }
 
 .btn-danger:hover {
-  background-color: var(--danger);
-  color: var(--offwhite);
+  background-color: var(--danger-light);
+  border-color: var(--danger);
 }
 
-/* Form inputs: */
+/* ── form inputs ─────────────────────────────────────── */
+
+/* this is the base input style used on auth pages and search modal: */
 .input {
   width: 100%;
-  background-color: var(--navy-light);
-  color: var(--offwhite);
+  background-color: var(--bg);
+  color: var(--text-primary);
   font-family: inherit;
   font-size: var(--text-base);
-  padding: 12px var(--space-md);
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  transition: border-color var(--transition);
+  padding: 11px var(--space-md);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition), box-shadow var(--transition);
   outline: none;
 }
 
 .input::placeholder {
-  color: var(--muted);
+  color: var(--text-faint);
 }
 
 .input:focus {
-  border-color: var(--gold);
+  border-color: var(--accent);
+  /* soft green glow on focus so user knows which field is active: */
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
 }
 
-/* Label above an input: */
+/* this sits above each input field: */
 .form-label {
   display: block;
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--muted);
-  margin-bottom: var(--space-xs);
+  color: var(--text-secondary);
+  margin-bottom: 6px;
 }
 
-/* Page wrapper, centres content, adds side padding: */
+/* this centers the page content and limits the max width: */
 .page-container {
-  max-width: 760px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-md);
+  padding: var(--space-xl) var(--space-lg);
 }
 
-/* Error and status messages: */
+/* ── status messages ─────────────────────────────────── */
+
 .msg-error {
   color: var(--danger);
   font-size: var(--text-sm);
@@ -241,16 +280,23 @@ a:hover {
 }
 
 .msg-loading {
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: var(--text-base);
   padding: var(--space-xl) 0;
   text-align: center;
 }
 
-/* Reduced motion, respect system preference: */
+/* respecting users who have set reduce motion in their os: */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* tablet and phone: */
+@media (max-width: 768px) {
+  .page-container {
+    padding: var(--space-lg) var(--space-md);
   }
 }

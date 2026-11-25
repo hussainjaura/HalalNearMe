@@ -72,7 +72,9 @@ function SignIn() {
                     <img src="/moon.png" alt="" className="auth-card__brand-moon" />
                     HalalNearMe
                 </span>
-                <h1 className="auth-card__title">Sign in</h1>
+                <h1 className="auth-card__title">Welcome back</h1>
+                {/* this sub-heading adds a bit more personality under the title: */}
+                <p className="auth-card__subtitle">Sign in to your account to continue</p>
 
                 <form onSubmit={handleSubmit}>
 

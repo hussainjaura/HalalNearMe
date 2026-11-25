@@ -83,6 +83,8 @@ function SignUp(){
           HalalNearMe
         </span>
         <h1 className="auth-card__title">Create an account</h1>
+        {/* sub heading so the page doesnt feel too sparse: */}
+        <p className="auth-card__subtitle">Join to save and discover halal restaurants near you</p>
 
         <form onSubmit={handleSubmit}>
 

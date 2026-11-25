@@ -135,7 +135,7 @@ function Footer(){
         <div>
           <div className="footer__brand">
             <img src="/moon.png" alt="" className="footer__brand-moon" />
-            HalalNearMe.
+            HalalNearMe<span className="footer__brand-dot">.</span>
           </div>
           <div className="footer__tagline">Find halal spots near you, anywhere in the UK.</div>
         </div>

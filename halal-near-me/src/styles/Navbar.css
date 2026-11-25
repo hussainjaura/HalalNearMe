@@ -1,4 +1,5 @@
-/* Navbar fixed top bar with mobile hamburger menu: */
+/* the navbar is fixed at top so it stays visible while scrolling,
+   i made it white with a bottom border so it feels like a proper app: */
 .navbar {
   position: fixed;
   top: 0;
@@ -6,11 +7,14 @@
   right: 0;
   height: var(--navbar-height);
   z-index: 100;
-  background-color: rgba(15, 27, 45, 0.97);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--navy-light);
+  /* white with a very subtle blur effect so content below shows through slightly: */
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
 }
 
+/* inner wrapper limits the width and centers everything: */
 .navbar__inner {
   max-width: 1100px;
   margin: 0 auto;
@@ -21,32 +25,33 @@
   justify-content: space-between;
 }
 
-/* Branding logo: */
+/* the brand logo on the left: */
 .navbar__brand {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
   text-decoration: none;
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
   font-weight: 700;
-  color: var(--offwhite);
-  letter-spacing: -0.3px;
-  /* stays above the mobile overlay */
+  color: var(--text-primary);
+  letter-spacing: -0.4px;
+  /* this needs to sit above the mobile overlay: */
   z-index: 101;
 }
 
 .navbar__brand-moon {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
   display: block;
 }
 
+/* the dot after the name, i made it green to match the accent: */
 .navbar__brand-dot {
-  color: var(--gold);
+  color: var(--accent);
 }
 
-/* Desktop nav links: */
+/* the nav links row on desktop: */
 .navbar__links {
   display: flex;
   align-items: center;
@@ -57,41 +62,44 @@
 .navbar__links a {
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--muted);
+  color: var(--text-muted);
   text-decoration: none;
   transition: color var(--transition);
 }
 
 .navbar__links a:hover {
-  color: var(--offwhite);
+  color: var(--text-primary);
 }
 
+/* this is the greeting text like "hi hussain" when logged in: */
 .navbar__greeting {
   font-size: var(--text-sm);
-  color: var(--muted);
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
+/* sign out button on desktop, subtle so it doesnt shout: */
 .navbar__signout {
   background: none;
-  border: 1px solid var(--navy-light);
-  color: var(--muted);
+  border: 1px solid var(--border-mid);
+  color: var(--text-muted);
   font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 500;
   padding: 6px 14px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: border-color var(--transition), color var(--transition);
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
 }
 
 .navbar__signout:hover {
-  border-color: var(--danger);
+  border-color: var(--danger-border);
   color: var(--danger);
+  background-color: var(--danger-light);
 }
 
-/* Hamburger button for mobile only screens: */
+/* hamburger button, only visible on mobile: */
 .navbar__hamburger {
-  /* hidden on desktop */
   display: none;
   flex-direction: column;
   justify-content: center;
@@ -103,18 +111,18 @@
   z-index: 101;
 }
 
-/* the three lines of the hamburger icon: */
+/* the three bars: */
 .navbar__hamburger-line {
   display: block;
-  width: 22px;
+  width: 20px;
   height: 2px;
-  background-color: var(--offwhite);
+  background-color: var(--text-primary);
   border-radius: 2px;
   transition: transform 200ms ease, opacity 200ms ease;
   transform-origin: center;
 }
 
-/* animate hamburger so X when menu is open: */
+/* these rotate to form an x when the drawer is open: */
 .navbar__hamburger--open .navbar__hamburger-line:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
 }
@@ -125,40 +133,40 @@
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Mobile screen slide-in drawer: */
+/* mobile drawer slides in from the right: */
 .navbar__drawer {
-  /* off screen to the right by default: */
   position: fixed;
   top: 0;
   right: 0;
   bottom: 0;
-  width: 260px;
-  background-color: var(--navy-mid);
-  border-left: 1px solid var(--navy-light);
+  width: 280px;
+  background-color: var(--surface);
+  border-left: 1px solid var(--border);
   z-index: 100;
   padding: calc(var(--navbar-height) + var(--space-lg)) var(--space-lg) var(--space-lg);
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
-  /* hidden off-right: */
+  box-shadow: var(--shadow-lg);
+  /* hidden off screen to the right by default: */
   transform: translateX(100%);
-  transition: transform 280ms ease;
+  transition: transform var(--transition-slow);
 }
 
-/* When open, slides into view */
 .navbar__drawer--open {
   transform: translateX(0);
 }
 
-/* Links inside the drawer: */
+/* links inside the mobile drawer: */
 .navbar__drawer a {
   font-size: var(--text-base);
   font-weight: 500;
-  color: var(--offwhite);
+  color: var(--text-secondary);
   text-decoration: none;
   padding: var(--space-sm) 0;
-  border-bottom: 1px solid var(--navy-light);
+  border-bottom: 1px solid var(--border);
   display: block;
+  transition: color var(--transition);
 }
 
 .navbar__drawer a:last-of-type {
@@ -166,29 +174,29 @@
 }
 
 .navbar__drawer a:hover {
-  color: var(--gold);
+  color: var(--accent);
 }
 
-/* Greetings inside drawer: */
+/* greeting at the top of the drawer: */
 .navbar__drawer-greeting {
   font-size: var(--text-sm);
-  color: var(--muted);
+  font-weight: 500;
+  color: var(--text-muted);
   padding-bottom: var(--space-md);
-  border-bottom: 1px solid var(--navy-light);
+  border-bottom: 1px solid var(--border);
 }
 
-/* Sign out button inside drawer: */
+/* sign out at the bottom of the drawer: */
 .navbar__drawer-signout {
-  /* pushes to bottom of drawer */
-  margin-top: auto; 
+  margin-top: auto;
   background: none;
-  border: 1px solid var(--danger);
+  border: 1px solid var(--danger-border);
   color: var(--danger);
   font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 500;
   padding: 10px var(--space-md);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   cursor: pointer;
   width: 100%;
   text-align: left;
@@ -196,16 +204,15 @@
 }
 
 .navbar__drawer-signout:hover {
-  background-color: var(--danger);
-  color: var(--offwhite);
+  background-color: var(--danger-light);
 }
 
-/* semi transparent backdrop behind drawer this will close on click: */
+/* dark overlay behind the drawer so content underneath is dimmed: */
 .navbar__backdrop {
   display: none;
   position: fixed;
   inset: 0;
-  background-color: rgba(10, 18, 30, 0.6);
+  background-color: rgba(0, 0, 0, 0.3);
   z-index: 99;
 }
 
@@ -213,18 +220,18 @@
   display: block;
 }
 
-/* responsive at 700px: */
+/* this is where it switches to mobile layout: */
 @media (max-width: 700px) {
   .navbar__inner {
     padding: 0 var(--space-md);
   }
 
-  /* Hide desktop links: */
+  /* hide the desktop link row: */
   .navbar__links {
     display: none;
   }
 
-  /* Show hamburger button: */
+  /* show the hamburger instead: */
   .navbar__hamburger {
     display: flex;
   }
