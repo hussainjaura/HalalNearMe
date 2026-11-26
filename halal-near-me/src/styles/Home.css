@@ -275,7 +275,7 @@
   margin-right: auto;
 }
 
-/* responsiveness for smaller screens: */
+/* Responsive: */
 @media (max-width: 700px) {
   /* single column on mobile so cards have full width: */
   .restaurant-list {
@@ -292,7 +292,8 @@
   }
 }
 
-/* this is where we implement the Hero sections redesign: */
+/* this is the LocationPrompt Hero Design: */
+
 /* Full screen hero wrapper with a subtle radial glow behind it: */
 .location-hero {
   display: flex;
@@ -323,7 +324,7 @@
   user-select: none;
 }
 
-
+/* eyebrow label above the main title: */
 .location-hero__eyebrow {
   font-size: var(--text-sm);
   font-weight: 600;
@@ -353,6 +354,7 @@
   color: transparent;
 }
 
+/* sub-copy beneath the headline: */
 .location-hero__sub {
   font-size: var(--text-base);
   color: var(--muted);

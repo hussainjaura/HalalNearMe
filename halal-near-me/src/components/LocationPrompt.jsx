@@ -10,12 +10,11 @@ function LocationPrompt({ onStart }){
             {/* eyebrow label: */}
             <p className="location-hero__eyebrow">Halal food near you</p>
 
-            {/* big headline with gradient on "Halal": */}
+            {/* big headline, hero green class clips the gradient to the text: */}
             <h1 className="location-hero__title">
-                Find <span className="hero-gold">Halal</span> restaurants<br />wherever you are
+                Find <span className="hero-green">Halal</span> restaurants<br />wherever you are
             </h1>
 
-        
             <p className="location-hero__sub">
                 We'll use your location to show you the closest halal spots. Nothing is stored.
             </p>

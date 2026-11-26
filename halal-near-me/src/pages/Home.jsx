@@ -312,7 +312,7 @@ function Home(){
                                 {/* name and save button: */}
                                 <div className="restaurant-card__header">
                                     <h3 className="restaurant-card__name">{restaurant.name}</h3>
-                                    {/* icon-only heart button, fills gold when saved: */}
+                                    {/* icon-only heart button, goes red when saved: */}
                                     <button
                                         className={`save-btn ${isSaved(restaurant) ? 'save-btn--saved' : ''}`}
                                         onClick={() => toggleSave(restaurant)}
@@ -340,7 +340,7 @@ function Home(){
                                     )}
                                 </div>
 
-                                {/* distance pill badge in gold: */}
+                                {/* distance badge, green pill to match the accent: */}
                                 <span className="restaurant-card__distance">
                                     📍 {restaurant.realDistance
                                         ? `${restaurant.realDistance.toFixed(1)} mi away`
