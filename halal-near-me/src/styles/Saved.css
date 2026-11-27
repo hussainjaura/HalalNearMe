@@ -68,18 +68,24 @@
 
 .saved-card {
   background-color: var(--navy-mid);
+  /* matches the gold left accent from the home page cards: */
   border: 1px solid var(--navy-light);
+  border-left: 3px solid var(--gold);
   border-radius: var(--radius-md);
   padding: var(--space-lg);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-lg);
-  transition: border-color var(--transition);
+  box-shadow: inset 0 0 0 1px rgba(201, 168, 76, 0.04), 0 2px 8px rgba(0,0,0,0.25);
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
 .saved-card:hover {
-  border-color: var(--navy-light);
+  border-color: var(--gold);
+  border-left-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px rgba(201, 168, 76, 0.08), 0 6px 20px rgba(0,0,0,0.35);
 }
 
 /* prevents text overflow: */
