@@ -5,21 +5,30 @@
 .saved-page {
   max-width: 760px;
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-lg);
+  padding: var(--space-xl) var(--space-xl);
 }
 
-/* header row with the title and count chip: */
+/* header row with the svg heart, title and count chip: */
 .saved-header {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-xs);
+}
+
+/* this is the heart icon in the page heading: */
+.saved-header__icon {
+  width: 28px;
+  height: 28px;
+  color: var(--danger);
+  flex-shrink: 0;
 }
 
 .saved-header__title {
   font-size: var(--text-2xl);
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text-primary);
+  letter-spacing: -0.5px;
 }
 
 /* this little count chip shows how many are saved like "3 saved": */
@@ -33,22 +42,31 @@
   padding: 3px 10px;
 }
 
-/* ── empty state ──────────────────────────────────────── */
-
-/* shown when the user hasnt saved anything yet: */
-.saved-empty {
-  text-align: center;
-  padding: var(--space-2xl) var(--space-md);
+/* subtitle line under the header: */
+.saved-header__sub {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin-bottom: var(--space-xl);
 }
 
-.saved-empty__icon {
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
+/* shown when the user hasnt saved anything yet:
+   i modelled this after the reference site which has a card in the middle: */
+.saved-empty {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background-color: var(--surface);
+  text-align: center;
+  padding: var(--space-2xl) var(--space-xl);
+  margin-top: var(--space-xl);
+}
+
+/* large svg heart for the empty state - this replaces the saved.png: */
+.saved-empty__heart {
+  width: 48px;
+  height: 48px;
+  color: var(--danger);
   display: block;
   margin: 0 auto var(--space-lg);
-  /* slightly desaturated so it doesnt compete with the content: */
-  opacity: 0.5;
 }
 
 .saved-empty__title {
@@ -61,7 +79,7 @@
 .saved-empty__text {
   font-size: var(--text-sm);
   color: var(--text-muted);
-  max-width: 300px;
+  max-width: 320px;
   margin: 0 auto var(--space-lg);
   line-height: 1.6;
 }
@@ -104,7 +122,7 @@
 
 .saved-card__name {
   font-size: var(--text-base);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-primary);
   margin-bottom: var(--space-sm);
   /* truncate really long names gracefully: */
@@ -116,7 +134,7 @@
 .saved-card__meta {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .saved-card__meta-item {
@@ -124,7 +142,13 @@
   color: var(--text-muted);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+}
+
+/* svg icons in the meta items: */
+.saved-card__meta-item svg {
+  flex-shrink: 0;
+  color: var(--text-faint);
 }
 
 /* distance shows as a small green pill to match the home card style: */
@@ -162,5 +186,9 @@
 
   .saved-card__actions {
     align-self: flex-start;
+  }
+
+  .saved-empty {
+    padding: var(--space-xl) var(--space-md);
   }
 }
