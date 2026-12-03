@@ -8,18 +8,18 @@
   height: var(--navbar-height);
   z-index: 100;
   /* white with a very subtle blur effect so content below shows through slightly: */
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
 
 /* inner wrapper limits the width and centers everything: */
 .navbar__inner {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   height: 100%;
-  padding: 0 var(--space-lg);
+  padding: 0 var(--space-xl);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -29,21 +29,36 @@
 .navbar__brand {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 10px;
   text-decoration: none;
-  font-size: var(--text-base);
+  font-size: var(--text-lg);
   font-weight: 700;
   color: var(--text-primary);
-  letter-spacing: -0.4px;
+  letter-spacing: -0.5px;
   /* this needs to sit above the mobile overlay: */
   z-index: 101;
 }
 
-.navbar__brand-moon {
-  width: 20px;
-  height: 20px;
+/* logo image placeholder - when logo.png exists it shows, otherwise hidden gracefully: */
+.navbar__logo {
+  width: 32px;
+  height: 32px;
   object-fit: contain;
   display: block;
+  /* if the logo doesnt load yet this hides the broken image icon: */
+  border-radius: var(--radius-sm);
+}
+
+/* this hides the img tag if the logo file isnt there yet: */
+.navbar__logo[src="/logo.png"]:not([src=""]) {
+  display: block;
+}
+
+.navbar__brand-name {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
 }
 
 /* the dot after the name, i made it green to match the accent: */
@@ -55,7 +70,7 @@
 .navbar__links {
   display: flex;
   align-items: center;
-  gap: var(--space-lg);
+  gap: var(--space-xl);
   list-style: none;
 }
 
@@ -78,6 +93,14 @@
   color: var(--text-muted);
 }
 
+/* a vertical divider between the main links and the auth buttons: */
+.navbar__divider {
+  width: 1px;
+  height: 20px;
+  background-color: var(--border-mid);
+  margin: 0 var(--space-sm);
+}
+
 /* sign out button on desktop, subtle so it doesnt shout: */
 .navbar__signout {
   background: none;
@@ -86,7 +109,7 @@
   font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 500;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: border-color var(--transition), color var(--transition), background-color var(--transition);
@@ -114,7 +137,7 @@
 /* the three bars: */
 .navbar__hamburger-line {
   display: block;
-  width: 20px;
+  width: 22px;
   height: 2px;
   background-color: var(--text-primary);
   border-radius: 2px;
@@ -221,9 +244,9 @@
 }
 
 /* this is where it switches to mobile layout: */
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .navbar__inner {
-    padding: 0 var(--space-md);
+    padding: 0 var(--space-lg);
   }
 
   /* hide the desktop link row: */
@@ -234,5 +257,11 @@
   /* show the hamburger instead: */
   .navbar__hamburger {
     display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar__inner {
+    padding: 0 var(--space-md);
   }
 }

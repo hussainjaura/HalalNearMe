@@ -2,8 +2,9 @@
    one variable updates the whole site - learned this is way cleaner than
    hardcoding hex values everywhere: */
 
-/* bringing in inter from google fonts, its what most serious apps use: */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* bringing in inter from google fonts, its what most serious apps use,
+   i added 800 weight here too because the reference site uses very bold headings: */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 /* all my css variables live here: */
 :root {
@@ -73,8 +74,9 @@
   --transition: 150ms ease;
   --transition-slow: 280ms ease;
 
-  /* navbar height so i can offset content below it correctly: */
-  --navbar-height: 60px;
+  /* navbar height so i can offset content below it correctly,
+     i bumped this up a bit because the reference site has a taller navbar that looks more premium: */
+  --navbar-height: 68px;
 
   /* shadow tokens, using these instead of random box-shadow values: */
   --shadow-sm:  0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
@@ -264,11 +266,18 @@ a:hover {
   margin-bottom: 6px;
 }
 
-/* this centers the page content and limits the max width: */
+/* this centers the page content and limits the max width,
+   widening to 1200px so it uses more of the screen on big monitors: */
 .page-container {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-lg);
+  padding: var(--space-xl) var(--space-xl);
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: var(--space-lg) var(--space-md);
+  }
 }
 
 /* ── status messages ─────────────────────────────────── */
