@@ -19,8 +19,7 @@ function Home(){
     const distances = [1,3,5,10,25,'All']
 
 
-    // the next feature we are goign to implement is that we will have the filter distance and then each restaurant should show far it is
-    // from our live location!
+    // the next feature we are goign to implement is that we will have the filter distance and then each restaurant should show far it is from our live location:
     // this formula is Haversine Formula and it calculates the distance between
     // 2 points on a sphere using their lat and longitude coordinates:
     function getDistanceMiles(lat1,lng1,lat2,lng2){
