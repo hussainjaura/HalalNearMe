@@ -30,13 +30,13 @@
   letter-spacing: -0.4px;
 }
 
-/* logo in the footer, matches the navbar size: */
+/* logo in the footer, same tile as the navbar one just a bit smaller: */
 .footer__logo {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   object-fit: contain;
   display: block;
-  border-radius: var(--radius-sm);
+  flex-shrink: 0;
 }
 
 /* the dot is green to match the accent: */

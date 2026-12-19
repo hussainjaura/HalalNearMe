@@ -39,19 +39,14 @@
   z-index: 101;
 }
 
-/* logo image placeholder - when logo.png exists it shows, otherwise hidden gracefully: */
+/* the logo tile, it already has its own rounded corners baked in so i dont round it again here,
+   doing that was clipping the corners a bit: */
 .navbar__logo {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
   display: block;
-  /* if the logo doesnt load yet this hides the broken image icon: */
-  border-radius: var(--radius-sm);
-}
-
-/* this hides the img tag if the logo file isnt there yet: */
-.navbar__logo[src="/logo.png"]:not([src=""]) {
-  display: block;
+  flex-shrink: 0;
 }
 
 .navbar__brand-name {

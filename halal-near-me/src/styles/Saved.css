@@ -60,7 +60,7 @@
   margin-top: var(--space-xl);
 }
 
-/* large svg heart for the empty state - this replaces the saved.png: */
+/* large svg heart for the empty state, this replaces the saved.png: */
 .saved-empty__heart {
   width: 48px;
   height: 48px;
@@ -84,7 +84,6 @@
   line-height: 1.6;
 }
 
-/* ── saved cards list ─────────────────────────────────── */
 
 /* just a flex column so cards stack with a gap: */
 .saved-list {

@@ -42,7 +42,7 @@ function Navigation(){
       <nav className="navbar">
         <div className="navbar__inner">
 
-          {/* brand logo - this img is here so you can drop in your own logo file later: */}
+          {/* brand logo, this is the new arch pin tile sitting right next to the name: */}
           <Link to="/" className="navbar__brand" onClick={closeDrawer}>
             <img src="/logo.png" alt="HalalNearMe" className="navbar__logo" />
             <span className="navbar__brand-name">HalalNearMe<span className="navbar__brand-dot">.</span></span>
@@ -132,7 +132,7 @@ function Footer(){
     <footer className="footer">
       <div className="footer__inner">
         <div>
-          {/* footer logo placeholder, same as navbar - swap logo.png for your own file: */}
+          {/* footer logo, same tile as the navbar one: */}
           <div className="footer__brand">
             <img src="/logo.png" alt="HalalNearMe" className="footer__logo" />
             <span>HalalNearMe<span className="footer__brand-dot">.</span></span>
