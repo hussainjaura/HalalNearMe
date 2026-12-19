@@ -426,11 +426,138 @@
   outline-offset: 3px;
 }
 
+/* ── browse by city ─────────────────────────────────── */
+
+.landing__cities,
+.landing__how {
+  margin-top: 56px;
+}
+
+/* four across on desktop, shorter tiles than the cuisine ones so the page has some rhythm: */
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+
+.city-tile {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 16 / 11;
+  background-color: var(--bg-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.city-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.city-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 55%);
+  pointer-events: none;
+}
+
+.city-tile__label {
+  position: absolute;
+  left: var(--space-md);
+  bottom: var(--space-sm);
+  z-index: 1;
+  color: #ffffff;
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.city-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.city-tile:hover img {
+  transform: scale(1.06);
+}
+
+.city-tile:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ── how it works strip ─────────────────────────────── */
+
+/* light green band so the bottom of the page feels finished: */
+.landing__how {
+  background-color: var(--accent-light);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+}
+
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.how-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.how-step__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--surface);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.how-step__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.how-step__title {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.how-step__text {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
 /* repsponsive: */
 @media (max-width: 900px) {
   /* two columns on tablets and phones: */
-  .cuisine-grid {
+  .cuisine-grid,
+  .city-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* steps stack up so the text stays readable: */
+  .how-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -450,6 +577,15 @@
 
   .landing__hero {
     margin-bottom: 40px;
+  }
+
+  .landing__cities,
+  .landing__how {
+    margin-top: 40px;
+  }
+
+  .landing__how {
+    padding: var(--space-lg);
   }
 }
 

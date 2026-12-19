@@ -268,7 +268,7 @@ function Home(){
         {/* If no location yet: show the hero + location prompt */}
         {!location && !locationRequested ? (
             {/* onOpenCity is here so the "search a different city" link opens the same modal as the results page: */}
-            <LocationPrompt onStart={() => setLocationRequested(true)} onOpenCity={() => setIsModalOpen(true)} />
+            <LocationPrompt onStart={() => setLocationRequested(true)} onOpenCity={() => setIsModalOpen(true)} onCitySelect={handleCitySelect} />
 
         ) : searchLoading ? (
             <p className="msg-loading">Searching for halal restaurants…</p>
