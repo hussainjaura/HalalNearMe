@@ -4,6 +4,28 @@ import LocationPrompt from "../components/LocationPrompt";
 import CitySearchModal from "../components/CitySearchModal";
 import '../styles/Home.css'
 
+// loading placeholder, a message plus six grey cards that shimmer:
+function LoadingState({ message }){
+    return(
+        <div className="loading-state" role="status" aria-live="polite">
+            <p className="loading-state__message">
+                <span className="loading-state__spinner" aria-hidden="true"></span>
+                {message}
+            </p>
+            <div className="restaurant-list">
+                {[1, 2, 3, 4, 5, 6].map(n => (
+                    <div key={n} className="restaurant-card skeleton-card" aria-hidden="true">
+                        <div className="skeleton skeleton--title"></div>
+                        <div className="skeleton skeleton--line"></div>
+                        <div className="skeleton skeleton--line skeleton--short"></div>
+                        <div className="skeleton skeleton--pill"></div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    )
+}
+
 function Home(){
 
     // lets put some states:
@@ -251,7 +273,12 @@ function Home(){
         return distanceInMiles <= selectedDistance
     })
 
-    if(loading && locationRequested) return <p className="msg-loading">Getting your location…</p>
+    // while we wait for the gps i show grey placeholder cards instead of just text, feels faster:
+    if(loading && locationRequested) return (
+        <div className="page-container">
+            <LoadingState message="Getting your location…" />
+        </div>
+    )
     if(error) return <p className="msg-error" style={{ padding: '40px', textAlign: 'center' }}>{error}</p>
 
 
@@ -266,12 +293,12 @@ function Home(){
         />
 
         {/* If no location yet: show the hero + location prompt */}
+        {/* onOpenCity is here so the "search a different city" link opens the same modal as the results page: */}
         {!location && !locationRequested ? (
-            {/* onOpenCity is here so the "search a different city" link opens the same modal as the results page: */}
             <LocationPrompt onStart={() => setLocationRequested(true)} onOpenCity={() => setIsModalOpen(true)} onCitySelect={handleCitySelect} />
 
         ) : searchLoading ? (
-            <p className="msg-loading">Searching for halal restaurants…</p>
+            <LoadingState message="Searching for halal restaurants…" />
 
         ) : (
             <div>
@@ -284,7 +311,7 @@ function Home(){
                                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
                             </svg>
                         </span>
-                        Showing results near your location
+                        {filteredRestaurants.length} halal {filteredRestaurants.length === 1 ? 'spot' : 'spots'} found nearby
                     </span>
                     <button className="btn-ghost" onClick={() => setIsModalOpen(true)}>
                         Search a different city
@@ -307,7 +334,16 @@ function Home(){
                 {/* restaurant cards */}
                 {filteredRestaurants.length === 0 ? (
                     <div className="home-empty">
-                        <p>No restaurants found at this distance. Try a wider range.</p>
+                        {/* simple search icon so the empty state isnt just plain text: */}
+                        <span className="home-empty__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                        </span>
+                        <p>No restaurants found at this distance.</p>
+                        <button className="btn-ghost" onClick={() => setSelectedDistance(Infinity)}>
+                            Show all distances
+                        </button>
                     </div>
                 ) : (
                     <div className="restaurant-list">
@@ -323,7 +359,10 @@ function Home(){
                                         onClick={() => toggleSave(restaurant)}
                                         aria-label={isSaved(restaurant) ? 'Unsave restaurant' : 'Save restaurant'}
                                     >
-                                        {isSaved(restaurant) ? '♥' : '♡'}
+                                        {/* filled when saved, outline when not: */}
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill={isSaved(restaurant) ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                        </svg>
                                     </button>
                                 </div>
 
@@ -353,12 +392,28 @@ function Home(){
                                     )}
                                 </div>
 
-                                {/* distance badge, green pill: */}
-                                <span className="restaurant-card__distance">
-                                    {restaurant.realDistance
-                                        ? `${restaurant.realDistance.toFixed(1)} mi away`
-                                        : `${(restaurant.distance / 1609.34).toFixed(1)} mi away`}
-                                </span>
+                                <div className="restaurant-card__footer">
+                                    {/* distance badge, green pill: */}
+                                    <span className="restaurant-card__distance">
+                                        {restaurant.realDistance
+                                            ? `${restaurant.realDistance.toFixed(1)} mi away`
+                                            : `${(restaurant.distance / 1609.34).toFixed(1)} mi away`}
+                                    </span>
+
+                                    {/* directions link, this opens google maps with the name and address searched,
+                                       so i dont need any new data from the backend for it: */}
+                                    <a
+                                        className="restaurant-card__directions"
+                                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([restaurant.name, restaurant.location?.address, restaurant.location?.locality].filter(Boolean).join(', '))}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        Directions
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                                        </svg>
+                                    </a>
+                                </div>
 
                             </div>
                         ))}
