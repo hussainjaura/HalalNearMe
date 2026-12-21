@@ -78,8 +78,8 @@ function SignUp(){
       <div className="auth-card">
 
         <span className="auth-card__brand">
-          {/* Ive changed the logo design: */}
-          <img src="/moon.png" alt="" className="auth-card__brand-moon" />
+          {/* this is the new arch pin logo, replaces the old moon that was here before: */}
+          <img src="/logo.png" alt="" className="auth-card__brand-logo" />
           HalalNearMe
         </span>
         <h1 className="auth-card__title">Create an account</h1>

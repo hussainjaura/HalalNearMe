@@ -26,16 +26,17 @@
 .auth-card__brand {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--accent);
+  gap: 8px;
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text-primary);
   margin-bottom: var(--space-md);
 }
 
-.auth-card__brand-moon {
-  width: 16px;
-  height: 16px;
+/* bigger than the old moon because the new logo is a full tile and needs room to read: */
+.auth-card__brand-logo {
+  width: 28px;
+  height: 28px;
   object-fit: contain;
   display: block;
 }
