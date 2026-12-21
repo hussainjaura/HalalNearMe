@@ -10,12 +10,15 @@ export function AppProvider({children}){
     // access the distance from here:
     const [location, setLocation] = useState(() => {
         try {
-            const saved = localStorage.getItem('userLocation')
+            // this is here so an old location saved by the earlier version doesnt skip the landing page, i clear it once:
+            localStorage.removeItem('userLocation')
+            // now the location only lives in sessionStorage, so a refresh keeps it but opening the site fresh starts on the landing page:
+            const saved = sessionStorage.getItem('userLocation')
             // I have to compare theses lat and log to the restaurants distance
             console.log(saved)
             return saved ? JSON.parse(saved) : null
         } catch {
-            localStorage.removeItem('userLocation')
+            sessionStorage.removeItem('userLocation')
             return null
         }
     })

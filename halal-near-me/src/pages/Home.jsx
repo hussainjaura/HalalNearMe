@@ -69,10 +69,10 @@ function Home(){
         localStorage.setItem('locationRequested', locationRequested)
     }, [locationRequested])
 
-    // to save user location:
+    // to save user location, sessionStorage here so it only lasts for this visit and a new visit asks again:
     useEffect(() => {
         if(location){
-            localStorage.setItem('userLocation', JSON.stringify(location))
+            sessionStorage.setItem('userLocation', JSON.stringify(location))
         }
     }, [location])
 
