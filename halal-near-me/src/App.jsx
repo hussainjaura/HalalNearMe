@@ -3,6 +3,7 @@ import {BrowserRouter, Routes, Route, Link, useNavigate, Navigate} from 'react-r
 import { useApp } from './context/AppContext'
 import Home from './pages/Home'
 import Saved from './pages/Saved'
+import Toast from './components/Toast'
 import About from './pages/About'
 import SignIn from './pages/SignIn'
 import SignUp from './pages/SignUp'
@@ -168,6 +169,8 @@ function App(){
         } />
       </Routes>
       <Footer />
+      {/* toast sits outside the routes so it shows on every page: */}
+      <Toast />
     </BrowserRouter>
   )
 }

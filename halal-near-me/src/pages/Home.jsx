@@ -29,7 +29,7 @@ function LoadingState({ message }){
 function Home(){
 
     // lets put some states:
-    const {location, setLocation, locationRequested, setLocationRequested, authFetch, isAuthenticated, saved, setSaved, userRealLocation, setUserRealLocation} = useApp();
+    const {location, setLocation, locationRequested, setLocationRequested, authFetch, isAuthenticated, saved, setSaved, userRealLocation, setUserRealLocation, showToast} = useApp();
     const [restaurants, setRestaurants] = useState([]);
     const [searchLoading, setSearchLoading] = useState(false);
     const [error, setError] = useState('');
@@ -172,38 +172,56 @@ function Home(){
     // now we will toggle the saved restaurant:
     const toggleSave = async (restaurant) => {
         if(!isAuthenticated){
-            alert('Please sign in to save restaurants!')
+            // toast instead of an alert box, looks better and doesnt block the page:
+            showToast('Please sign in to save restaurants.', 'error')
             return
         }
 
         // logged in so save to database:
         const isAlreadySaved = saved.some(r => r.fsq_place_id === restaurant.fsq_place_id)
 
-        if(isAlreadySaved) {
-            // delete from database:
-            await authFetch(`${import.meta.env.VITE_API_URL}/saved/${restaurant.fsq_place_id}`, {
-                method: 'DELETE'
-            })
-            setSaved(saved.filter(r => r.fsq_place_id !== restaurant.fsq_place_id))
-        } else {
-            // save to database:
-            const saveRes = await authFetch(`${import.meta.env.VITE_API_URL}/saved`, {
-                method: 'POST',
-                body: JSON.stringify({
-                    fsq_place_id: restaurant.fsq_place_id,
-                    name: restaurant.name,
-                    address: restaurant.location?.address,
-                    postcode: restaurant.location?.postcode || null,
-                    locality: restaurant.location?.locality || null,
-                    phone: restaurant.tel,
-                    // this distance should be the distance from the live locations in MILES
-                    distance: restaurant.realDistance ? parseFloat(restaurant.realDistance.toFixed(2)) : parseFloat((restaurant.distance / 1609.34).toFixed(2))
+        // try catch is here because if the server is down fetch throws, before this it just did nothing:
+        try {
+            if(isAlreadySaved) {
+                // delete from database:
+                const delRes = await authFetch(`${import.meta.env.VITE_API_URL}/saved/${restaurant.fsq_place_id}`, {
+                    method: 'DELETE'
                 })
-            })
-            const saveData = await saveRes.json()
-            if(saveRes.ok) {
-                setSaved([...saved, restaurant])
+                // authFetch already handled the expired session, so only show an error for other failures:
+                if(!delRes.ok){
+                    if(delRes.status !== 401) showToast(`Couldn't remove it (error ${delRes.status}). Try again.`, 'error')
+                    return
+                }
+                setSaved(prev => prev.filter(r => r.fsq_place_id !== restaurant.fsq_place_id))
+                showToast('Removed from saved.', 'info')
+            } else {
+                // save to database:
+                const saveRes = await authFetch(`${import.meta.env.VITE_API_URL}/saved`, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        fsq_place_id: restaurant.fsq_place_id,
+                        name: restaurant.name,
+                        address: restaurant.location?.address,
+                        postcode: restaurant.location?.postcode || null,
+                        locality: restaurant.location?.locality || null,
+                        phone: restaurant.tel,
+                        // this distance should be the distance from the live locations in MILES
+                        distance: restaurant.realDistance ? parseFloat(restaurant.realDistance.toFixed(2)) : parseFloat((restaurant.distance / 1609.34).toFixed(2))
+                    })
+                })
+
+                if(saveRes.ok) {
+                    // using prev here so two quick saves dont overwrite each other:
+                    setSaved(prev => [...prev, restaurant])
+                    showToast('Saved!', 'success')
+                } else if(saveRes.status !== 401) {
+                    // reading the error the server sent so the message says what actually went wrong:
+                    const errBody = await saveRes.json().catch(() => ({}))
+                    showToast(`Couldn't save it: ${errBody.error || 'error ' + saveRes.status}`, 'error')
+                }
             }
+        } catch(err) {
+            showToast("Couldn't reach the server. Check your connection and try again.", 'error')
         }
     }
 

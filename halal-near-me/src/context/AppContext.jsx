@@ -62,10 +62,26 @@ export function AppProvider({children}){
     // converts to boolean and will give false if undefined or null:
     const isAuthenticated = !!token
 
+    // small message that pops up at the bottom of the screen, this is here because before
+    // when a save failed nothing told the user so it just looked like the button did nothing:
+    const [toast, setToast] = useState(null)
+
+    const showToast = (message, type = 'info') => {
+        // id changes every time so the same message twice still restarts the timer:
+        setToast({ message, type, id: Date.now() })
+    }
+
+    // hides the toast after a few seconds on its own:
+    useEffect(() => {
+        if(!toast) return
+        const timer = setTimeout(() => setToast(null), 4500)
+        return () => clearTimeout(timer)
+    }, [toast])
+
     // helper function to make the authenticated requests:
     // url would be the web address and options would be whats gonna happen like method: POST etc:
     const authFetch = async(url, options = {}) => {
-        return fetch(url, {
+        const res = await fetch(url, {
             ...options,
             headers: {
                 'Content-Type': 'application/json',
@@ -73,6 +89,16 @@ export function AppProvider({children}){
                 ...options.headers
             }
         })
+
+        // the token only lasts 7 days, after that the server says 401 but the app still
+        // thought we were signed in (token was still in local storage) so saving silently failed,
+        // here i sign the user out so they get sent to sign in again:
+        if(res.status === 401 && token){
+            logout()
+            showToast('Your session expired, please sign in again.', 'error')
+        }
+
+        return res
     }
 
     // I am having this in appContext so I can globally use these and they perisist over different pages:
@@ -88,11 +114,10 @@ export function AppProvider({children}){
 
         const fetchSaved = async () => {
             try {
-                const res = await fetch(`${import.meta.env.VITE_API_URL}/saved`, {
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    }
-                })
+                // using authFetch now so an expired token is handled in one place:
+                const res = await authFetch(`${import.meta.env.VITE_API_URL}/saved`)
+                // if the server said no then keep what we have, dont wipe the list with an empty one:
+                if(!res.ok) return
                 const data = await res.json()
                 setSaved(data.restaurants || [])
             } catch(err) {
@@ -107,6 +132,7 @@ export function AppProvider({children}){
         <AppContext.Provider value={{
             location, setLocation, locationRequested, setLocationRequested
             , login, logout, user, token, isAuthenticated, authFetch, saved, setSaved, userRealLocation, setUserRealLocation
+            , toast, showToast
         }}
          >{children}</AppContext.Provider>
     )
