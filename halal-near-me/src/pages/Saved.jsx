@@ -31,7 +31,7 @@ function Saved() {
                 const data = await res.json()
                 setSaved(data.restaurants || [])
                 setError('')
-            } catch (err) {
+            } catch {
                 // only show the error screen if we have nothing to show, otherwise keep the list we have:
                 if(saved.length === 0) setError("We couldn't load your saved places.")
             } finally {
@@ -61,7 +61,7 @@ function Saved() {
             } else if(res.status !== 401){
                 showToast(`Couldn't remove it (error ${res.status}). Try again.`, 'error')
             }
-        } catch(err) {
+        } catch {
             showToast("Couldn't reach the server. Check your connection and try again.", 'error')
         } finally {
             setRemovingIds(prev => prev.filter(id => id !== fsq_place_id))

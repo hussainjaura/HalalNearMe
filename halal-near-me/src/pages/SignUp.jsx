@@ -10,7 +10,8 @@ function SignUp(){
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
-  const [successMessage, setSuccessMessage] = useState('');
+  // the setter was never used so only the value is kept here:
+  const [successMessage] = useState('');
   const [loading, setLoading] = useState(false)
 
   // passed as a child:

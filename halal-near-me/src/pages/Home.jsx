@@ -29,7 +29,7 @@ function LoadingState({ message }){
 function Home(){
 
     // lets put some states:
-    const {location, setLocation, locationRequested, setLocationRequested, authFetch, isAuthenticated, saved, setSaved, userRealLocation, setUserRealLocation, showToast} = useApp();
+    const {location, setLocation, locationRequested, setLocationRequested, authFetch, isAuthenticated, saved, setSaved, setUserRealLocation, showToast} = useApp();
     const [restaurants, setRestaurants] = useState([]);
     const [searchLoading, setSearchLoading] = useState(false);
     const [error, setError] = useState('');
@@ -83,6 +83,8 @@ function Home(){
         if(!locationRequested) return
         // if we cant get users locations then:
         if(!navigator.geolocation){
+            // this is a one off check that has to set the error here, so i turn the lint rule off for this line:
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setError('Geolocation not supported!');
             setLoading(false);
             return
@@ -96,7 +98,7 @@ function Home(){
                 setUserRealLocation(coords)
                 setLoading(false)
             },
-            (err) => {
+            () => {
                 setError('Please allow location access!');
                 setLoading(false)
             }
@@ -131,7 +133,7 @@ function Home(){
                 )
 
                 if(!res.ok){
-                    const errBody = await res.text()
+                    await res.text()
                     setError('Restaurant search is temporarily unavailable!')
                     setSearchLoading(false)
                     return
@@ -234,7 +236,7 @@ function Home(){
                     }
                 }
             }
-        } catch(err) {
+        } catch {
             showToast("Couldn't reach the server. Check your connection and try again.", 'error')
         } finally {
             // always free the button again whether it worked or not:
@@ -270,7 +272,7 @@ function Home(){
                 // updating user location here as well:
                 setUserRealLocation(coords)
             },
-            (err) => {
+            () => {
                 alert('Please allow location access!')
 
             }

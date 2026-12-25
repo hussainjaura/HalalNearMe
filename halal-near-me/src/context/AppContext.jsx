@@ -55,6 +55,8 @@ export function AppProvider({children}){
     const logout =() =>{
         setUser(null)
         setToken(null)
+        // clearing the saved list here when logging out, it used to be done inside an effect which lint didnt like:
+        setSaved([])
         localStorage.removeItem('user')
         localStorage.removeItem('token')
     }
@@ -111,11 +113,8 @@ export function AppProvider({children}){
 
     // fetch saved restaurants when user logs in:
     useEffect(() => {
-        if (!token) {
-            // clears all when log out
-            setSaved([])
-            return
-        }
+        // nothing to fetch when logged out, logout() already cleared the list:
+        if (!token) return
 
         const fetchSaved = async () => {
             try {
@@ -145,6 +144,8 @@ export function AppProvider({children}){
 
 
 // now making the hook to use context:
+// this hook lives in the same file on purpose, so i switch off the fast refresh lint rule for it:
+// eslint-disable-next-line react-refresh/only-export-components
 export function useApp(){
     return useContext(AppContext)
 }
