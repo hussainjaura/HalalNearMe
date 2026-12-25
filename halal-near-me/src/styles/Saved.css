@@ -165,6 +165,39 @@
   margin-top: var(--space-sm);
 }
 
+/* distance pill on the left and the directions link next to it: */
+.saved-card__footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.saved-card__footer .saved-card__distance {
+  margin-top: 0;
+}
+
+.saved-card__directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.saved-card__directions:hover {
+  text-decoration: underline;
+}
+
+/* faded while the remove request is running: */
+.saved-card__actions button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
 /* the remove button floats to the right of the card: */
 .saved-card__actions {
   flex-shrink: 0;

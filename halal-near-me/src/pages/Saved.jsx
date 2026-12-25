@@ -6,45 +6,84 @@ import '../styles/Saved.css'
 function Saved() {
 
     // new way of saving saved restaurants and loading them from database:
-    const [loading, setLoading] = useState(true);
+    const { authFetch, isAuthenticated, saved, setSaved, showToast } = useApp();
+    // if the list is already in memory from the home page then i dont show the loading screen at all:
+    const [loading, setLoading] = useState(saved.length === 0);
     const [error, setError] = useState('');
-    const { authFetch, isAuthenticated, saved, setSaved } = useApp();
+    // ids being removed right now so the button cant be tapped twice:
+    const [removingIds, setRemovingIds] = useState([]);
+    // adding one to this runs the fetch again, this is what the try again button does:
+    const [retryCount, setRetryCount] = useState(0);
 
 
-    // useEffect to load restaurants from local storage:
+    // useEffect to load restaurants from the database:
     useEffect(() => {
 
         // fetch from the database when user logs in:
         const fetchSaved = async () => {
             try {
                 const res = await authFetch(`${import.meta.env.VITE_API_URL}/saved`)
+                // 401 means the session expired, authFetch already signed the user out and shows the message:
+                if(res.status === 401) return
+                // before, a failed request still ran setSaved([]) which wiped the list and looked like nothing was saved:
+                if(!res.ok) throw new Error(`status ${res.status}`)
+
                 const data = await res.json()
                 setSaved(data.restaurants || [])
-                setLoading(false)
+                setError('')
             } catch (err) {
-                setError('Failed to load saved restaurants!')
+                // only show the error screen if we have nothing to show, otherwise keep the list we have:
+                if(saved.length === 0) setError("We couldn't load your saved places.")
+            } finally {
                 setLoading(false)
             }
         }
 
         fetchSaved()
 
-    }, [isAuthenticated])
+    }, [isAuthenticated, retryCount])
 
 
     // to remove restaurants:
     const removeRestaurant = async (fsq_place_id) => {
-        // remove from database:
-        await authFetch(`${import.meta.env.VITE_API_URL}/saved/${fsq_place_id}`, {
-            method: 'DELETE'
-        })
-        setSaved(saved.filter(r => r.fsq_place_id !== fsq_place_id))
+        if(removingIds.includes(fsq_place_id)) return
+        setRemovingIds(prev => [...prev, fsq_place_id])
+
+        try {
+            // remove from database:
+            const res = await authFetch(`${import.meta.env.VITE_API_URL}/saved/${fsq_place_id}`, {
+                method: 'DELETE'
+            })
+            if(res.ok){
+                // only take it off the screen once the database confirmed it, using prev so nothing gets overwritten:
+                setSaved(prev => prev.filter(r => r.fsq_place_id !== fsq_place_id))
+                showToast('Removed from saved.', 'info')
+            } else if(res.status !== 401){
+                showToast(`Couldn't remove it (error ${res.status}). Try again.`, 'error')
+            }
+        } catch(err) {
+            showToast("Couldn't reach the server. Check your connection and try again.", 'error')
+        } finally {
+            setRemovingIds(prev => prev.filter(id => id !== fsq_place_id))
+        }
     }
 
 
 
     if (loading) return <p className="msg-loading">Loading your saved places…</p>
-    if (error) return <p className="msg-error" style={{ padding: '40px', textAlign: 'center' }}>{error}</p>
+
+    // nicer error screen with a button so the user isnt stuck:
+    if (error) return (
+        <div className="saved-page">
+            <div className="saved-empty">
+                <h2 className="saved-empty__title">Something went wrong</h2>
+                <p className="saved-empty__text">{error} Check your connection and try again.</p>
+                <button className="btn-primary" onClick={() => { setError(''); setLoading(true); setRetryCount(c => c + 1) }}>
+                    Try again
+                </button>
+            </div>
+        </div>
+    )
 
 
     return (
@@ -114,9 +153,23 @@ function Saved() {
                                     </span>
                                 )}
                             </div>
-                            {restaurant.distance && (
-                                <span className="saved-card__distance">{restaurant.distance} mi away (when saved)</span>
-                            )}
+                            <div className="saved-card__footer">
+                                {restaurant.distance && (
+                                    <span className="saved-card__distance">{restaurant.distance} mi away (when saved)</span>
+                                )}
+                                {/* same directions link as the home page cards, searches the name and address on google maps: */}
+                                <a
+                                    className="saved-card__directions"
+                                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([restaurant.name, restaurant.address, restaurant.locality].filter(Boolean).join(', '))}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Directions
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                                    </svg>
+                                </a>
+                            </div>
                         </div>
 
                         {/* remove button: */}
@@ -124,8 +177,9 @@ function Saved() {
                             <button
                                 className="btn-danger"
                                 onClick={() => removeRestaurant(restaurant.fsq_place_id)}
+                                disabled={removingIds.includes(restaurant.fsq_place_id)}
                             >
-                                Remove
+                                {removingIds.includes(restaurant.fsq_place_id) ? 'Removing…' : 'Remove'}
                             </button>
                         </div>
 
