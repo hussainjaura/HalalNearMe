@@ -35,6 +35,8 @@ function Home(){
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    // ids of restaurants that are being saved or removed right now, so a double tap cant send two requests:
+    const [savingIds, setSavingIds] = useState([]);
     // useState to filter out distance and range for a restaurant:
     const [selectedDistance, setSelectedDistance] = useState(Infinity);
     // array for miles:
@@ -177,6 +179,10 @@ function Home(){
             return
         }
 
+        // already waiting on the server for this one so ignore the extra tap:
+        if(savingIds.includes(restaurant.fsq_place_id)) return
+        setSavingIds(prev => [...prev, restaurant.fsq_place_id])
+
         // logged in so save to database:
         const isAlreadySaved = saved.some(r => r.fsq_place_id === restaurant.fsq_place_id)
 
@@ -217,11 +223,22 @@ function Home(){
                 } else if(saveRes.status !== 401) {
                     // reading the error the server sent so the message says what actually went wrong:
                     const errBody = await saveRes.json().catch(() => ({}))
-                    showToast(`Couldn't save it: ${errBody.error || 'error ' + saveRes.status}`, 'error')
+
+                    if(errBody.error === 'Already Saved!'){
+                        // the database already has it but our list didnt (for example it saved on another tab),
+                        // so i just add it to the list here so the heart matches the database:
+                        setSaved(prev => prev.some(r => r.fsq_place_id === restaurant.fsq_place_id) ? prev : [...prev, restaurant])
+                        showToast('That one was already in your saved places.', 'info')
+                    } else {
+                        showToast(`Couldn't save it: ${errBody.error || 'error ' + saveRes.status}`, 'error')
+                    }
                 }
             }
         } catch(err) {
             showToast("Couldn't reach the server. Check your connection and try again.", 'error')
+        } finally {
+            // always free the button again whether it worked or not:
+            setSavingIds(prev => prev.filter(id => id !== restaurant.fsq_place_id))
         }
     }
 
@@ -375,6 +392,7 @@ function Home(){
                                     <button
                                         className={`save-btn ${isSaved(restaurant) ? 'save-btn--saved' : ''}`}
                                         onClick={() => toggleSave(restaurant)}
+                                        disabled={savingIds.includes(restaurant.fsq_place_id)}
                                         aria-label={isSaved(restaurant) ? 'Unsave restaurant' : 'Save restaurant'}
                                     >
                                         {/* filled when saved, outline when not: */}

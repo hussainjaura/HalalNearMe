@@ -743,3 +743,9 @@
     font-size: var(--text-base);
   }
 }
+
+/* while a save is in flight the heart goes a bit faded so it feels like something is happening: */
+.save-btn:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
