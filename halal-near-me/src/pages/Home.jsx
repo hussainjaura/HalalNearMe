@@ -219,7 +219,7 @@ function Home(){
                 if(saveRes.ok) {
                     // using prev here so two quick saves dont overwrite each other:
                     setSaved(prev => [...prev, restaurant])
-                    showToast('Saved!', 'success')
+                    showToast('Saved!', 'success', { label: 'View saved', to: '/saved' })
                 } else if(saveRes.status !== 401) {
                     // reading the error the server sent so the message says what actually went wrong:
                     const errBody = await saveRes.json().catch(() => ({}))

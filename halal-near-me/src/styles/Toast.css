@@ -35,3 +35,18 @@
   from { opacity: 0; transform: translate(-50%, 12px); }
   to { opacity: 1; transform: translate(-50%, 0); }
 }
+
+/* the link inside a toast, green so it reads as clickable on the dark background: */
+.toast__action {
+  margin-left: var(--space-sm);
+  padding-left: var(--space-md);
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  color: #4ade80;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.toast__action:hover {
+  text-decoration: underline;
+}

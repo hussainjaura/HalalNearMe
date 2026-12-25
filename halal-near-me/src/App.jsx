@@ -23,7 +23,7 @@ function ProtectedRoute({ children }){
 
 // Navigation bar fixed to top with hamburger menu on mobile:
 function Navigation(){
-  const { isAuthenticated, logout, user } = useApp()
+  const { isAuthenticated, logout, user, saved } = useApp()
   const navigate = useNavigate()
 
   // Controls whether the mobile drawer is open or closed
@@ -56,7 +56,13 @@ function Navigation(){
             {isAuthenticated ? (
               <>
                 <li className="navbar__greeting">Hi, {user?.fullName?.split(' ')[0]}</li>
-                <li><Link to="/saved">Saved</Link></li>
+                <li>
+                  {/* small green count next to saved so you can see the heart worked from any page: */}
+                  <Link to="/saved" className="navbar__saved-link">
+                    Saved
+                    {saved.length > 0 && <span className="navbar__badge">{saved.length}</span>}
+                  </Link>
+                </li>
                 <li>
                   <button className="navbar__signout" onClick={handleLogout}>
                     Sign out
@@ -110,7 +116,10 @@ function Navigation(){
 
         {isAuthenticated ? (
           <>
-            <Link to="/saved" onClick={closeDrawer}>Saved</Link>
+            <Link to="/saved" onClick={closeDrawer}>
+              Saved
+              {saved.length > 0 && <span className="navbar__badge">{saved.length}</span>}
+            </Link>
             <button className="navbar__drawer-signout" onClick={handleLogout}>
               Sign out
             </button>

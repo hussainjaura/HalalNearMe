@@ -66,15 +66,20 @@ export function AppProvider({children}){
     // when a save failed nothing told the user so it just looked like the button did nothing:
     const [toast, setToast] = useState(null)
 
-    const showToast = (message, type = 'info') => {
+    // action is optional, like { label: 'View saved', to: '/saved' } and it shows as a link inside the toast:
+    const showToast = (message, type = 'info', action = null) => {
         // id changes every time so the same message twice still restarts the timer:
-        setToast({ message, type, id: Date.now() })
+        setToast({ message, type, action, id: Date.now() })
     }
+
+    // used when the link in the toast is clicked so it closes straight away:
+    const hideToast = () => setToast(null)
 
     // hides the toast after a few seconds on its own:
     useEffect(() => {
         if(!toast) return
-        const timer = setTimeout(() => setToast(null), 4500)
+        // a bit longer when there is a link in it so there is time to click it:
+        const timer = setTimeout(() => setToast(null), toast.action ? 6500 : 4500)
         return () => clearTimeout(timer)
     }, [toast])
 
@@ -132,7 +137,7 @@ export function AppProvider({children}){
         <AppContext.Provider value={{
             location, setLocation, locationRequested, setLocationRequested
             , login, logout, user, token, isAuthenticated, authFetch, saved, setSaved, userRealLocation, setUserRealLocation
-            , toast, showToast
+            , toast, showToast, hideToast
         }}
          >{children}</AppContext.Provider>
     )

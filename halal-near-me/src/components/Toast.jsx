@@ -1,9 +1,10 @@
+import { Link } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import '../styles/Toast.css'
 
 // shows the message from the context at the bottom of the screen, it hides itself after a few seconds:
 function Toast(){
-    const { toast } = useApp()
+    const { toast, hideToast } = useApp()
 
     // nothing to show so render nothing:
     if(!toast) return null
@@ -18,6 +19,12 @@ function Toast(){
                 {toast.type === 'info' && <><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></>}
             </svg>
             <span>{toast.message}</span>
+            {/* optional link on the right, for example view saved after saving something: */}
+            {toast.action && (
+                <Link to={toast.action.to} className="toast__action" onClick={hideToast}>
+                    {toast.action.label}
+                </Link>
+            )}
         </div>
     )
 }
