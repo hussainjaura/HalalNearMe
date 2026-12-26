@@ -30,9 +30,11 @@ function Navigation(){
   const [drawerOpen, setDrawerOpen] = useState(false)
 
   const handleLogout = () => {
-    logout()
-    setDrawerOpen(false)
+    // going home first and logging out one tick later, if the logout happens in the same moment
+    // then the protected saved page sees it before the navigation finished and sends you to sign in:
     navigate('/')
+    setDrawerOpen(false)
+    setTimeout(logout, 0)
   }
 
   // Close drawer when a link is clicked
