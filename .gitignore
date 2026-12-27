@@ -1,0 +1,23 @@
+# this is the gitignore for the main folder (the one with .git in it), the one inside halal-near-me
+# only covers that folder so these things were slipping through:
+
+# packages get installed from package.json so they never need to be on github:
+node_modules
+dist
+
+# secrets, never commit these:
+.env
+.env.local
+**/.env
+
+# the lambda upload zip, it is big and it gets rebuilt anyway:
+function.zip
+
+# old json file the first version of the backend used to keep users in, it has emails in it:
+halal-near-me/backend/users.json
+
+# mac and editor junk:
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
