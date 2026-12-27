@@ -34,6 +34,12 @@ function SignUp(){
         return
     }
 
+    // the server takes any password at all even 1 letter, so the length is checked here:
+    if(password.length < 8){
+        setError('Your password needs to be at least 8 characters.')
+        return
+    }
+
     // basic checks for passwords:
     if(password !== confirmPassword){
         setError('Passwords do not match! Please try again.')
@@ -48,7 +54,8 @@ function SignUp(){
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ fullName, email, password })
+        // trimming here too so a space on the end of the name or email doesnt get saved:
+        body: JSON.stringify({ fullName: fullName.trim(), email: email.trim(), password })
       })
 
 
@@ -107,6 +114,7 @@ function SignUp(){
               id="email"
               className="input"
               type="email"
+              autoComplete="email"
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -119,7 +127,8 @@ function SignUp(){
               id="password"
               className="input"
               type="password"
-              placeholder="Choose a password"
+              autoComplete="new-password"
+              placeholder="Choose a password (8+ characters)"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
@@ -131,6 +140,7 @@ function SignUp(){
               id="confirmPassword"
               className="input"
               type="password"
+              autoComplete="new-password"
               placeholder="Repeat your password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}

@@ -10,6 +10,8 @@ function SignIn() {
     const [password, setPassword] = useState('')
     const [error, setError] = useState('')
     const [loading, setLoading] = useState(false)
+    // the keep me signed in tickbox, it was only for show before and did nothing, now it decides where the login is stored:
+    const [remember, setRemember] = useState(true)
 
     const { login } = useApp();
     const navigate = useNavigate();
@@ -20,7 +22,7 @@ function SignIn() {
 
         // basics to check if all the fields are filled in:
         if(!email || !password){
-            setError('PLease fill in all the fields')
+            setError('Please fill in all the fields!')
             return
         }
 
@@ -39,7 +41,8 @@ function SignIn() {
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ email, password })
+                // trim because phone keyboards like to add a space after the email and then the login fails for no reason:
+                body: JSON.stringify({ email: email.trim(), password })
             })
 
             const data = await res.json();
@@ -51,13 +54,13 @@ function SignIn() {
                 return
             }
 
-            login(data.user, data.token)
+            login(data.user, data.token, remember)
 
             navigate('/')
 
         } catch (err){
             console.log('Error:', err)
-            setError('Something went Wrong')
+            setError('Something went wrong, please try again.')
             setLoading(false)
         }
 
@@ -84,6 +87,7 @@ function SignIn() {
                             id="email"
                             className="input"
                             type="text"
+                            autoComplete="email"
                             placeholder="you@example.com"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
@@ -96,6 +100,7 @@ function SignIn() {
                             id="password"
                             className="input"
                             type="password"
+                            autoComplete="current-password"
                             placeholder="Enter your password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
@@ -103,7 +108,7 @@ function SignIn() {
                     </div>
 
                     <label className="auth-remember">
-                        <input type="checkbox" defaultChecked={true} name="remember" />
+                        <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} name="remember" />
                         Keep me signed in
                     </label>
 

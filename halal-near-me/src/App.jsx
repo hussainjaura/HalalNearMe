@@ -21,6 +21,16 @@ function ProtectedRoute({ children }){
   return children
 }
 
+// the other way round, the sign in and sign up pages make no sense when you are already signed in
+// so they send you home, replace is so the back button doesnt bounce you back here:
+function GuestRoute({ children }){
+  const { isAuthenticated } = useApp()
+  if(isAuthenticated){
+    return <Navigate to="/" replace />
+  }
+  return children
+}
+
 // Navigation bar fixed to top with hamburger menu on mobile:
 function Navigation(){
   const { isAuthenticated, logout, user, saved } = useApp()
@@ -171,8 +181,8 @@ function App(){
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
-        <Route path="/signin" element={<SignIn />} />
-        <Route path='/signup' element={<SignUp />} />
+        <Route path="/signin" element={<GuestRoute><SignIn /></GuestRoute>} />
+        <Route path='/signup' element={<GuestRoute><SignUp /></GuestRoute>} />
         <Route path='/saved' element={
           <ProtectedRoute>
             <Saved />
