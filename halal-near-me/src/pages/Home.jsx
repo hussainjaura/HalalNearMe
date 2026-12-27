@@ -37,6 +37,10 @@ function Home(){
     const [isModalOpen, setIsModalOpen] = useState(false);
     // ids of restaurants that are being saved or removed right now, so a double tap cant send two requests:
     const [savingIds, setSavingIds] = useState([]);
+    // these two go up by one when someone presses try again, the effects below listen to them so they run again,
+    // one for the gps and one for the restaurant search so a retry only redoes the part that failed:
+    const [geoAttempt, setGeoAttempt] = useState(0);
+    const [searchAttempt, setSearchAttempt] = useState(0);
     // useState to filter out distance and range for a restaurant:
     const [selectedDistance, setSelectedDistance] = useState(Infinity);
     // array for miles:
@@ -65,11 +69,6 @@ function Home(){
 
     }
 
-
-    // to save locationRequested for page changing through different pages it persists:
-    useEffect(() => {
-        localStorage.setItem('locationRequested', locationRequested)
-    }, [locationRequested])
 
     // to save user location, sessionStorage here so it only lasts for this visit and a new visit asks again:
     useEffect(() => {
@@ -103,11 +102,16 @@ function Home(){
                 setLoading(false)
             }
         )
-    }, [locationRequested])
+    // geoAttempt is here so the try again button can ask for the gps a second time:
+    }, [locationRequested, geoAttempt])
 
     // now we are going to look out for restaurants:
     useEffect(() => {
         if(!location) return;
+
+        // if the city changes again while this search is still running, the old answer must not land on top of the new one,
+        // so the cleanup at the bottom flips this and every setState below checks it first:
+        let cancelled = false
 
         // lets fetch restaurants now:
         const fetchRestaurants = async() => {
@@ -124,6 +128,7 @@ function Home(){
             })
 
             const realPos = await getRealPosition()
+            if(cancelled) return
             if(realPos) setUserRealLocation(realPos)
 
             try {
@@ -131,6 +136,8 @@ function Home(){
                 const res = await fetch(
                     `${import.meta.env.VITE_API_URL}/api/restaurants?lat=${location.lat}&lng=${location.lng}`
                 )
+
+                if(cancelled) return
 
                 if(!res.ok){
                     await res.text()
@@ -140,6 +147,7 @@ function Home(){
                 }
 
                 const data = await res.json();
+                if(cancelled) return
 
                 // after fetching now we wanna have the distance from the user locations to the restaurant:
                 const resultsWithDistance = (data.results || []).map(restaurant => {
@@ -163,14 +171,16 @@ function Home(){
                 setRestaurants(resultsWithDistance)
                 setSearchLoading(false)
             } catch(error){
+                if(cancelled) return
                 console.log('Error:', error)
                 setError('Failed to fetch restaurants!')
                 setSearchLoading(false)
             }
         }
         fetchRestaurants()
-    // this would run when location changes:
-    }, [location])
+        return () => { cancelled = true }
+    // this would run when location changes, or when try again is pressed:
+    }, [location, searchAttempt])
 
 
     // now we will toggle the saved restaurant:
@@ -256,6 +266,8 @@ function Home(){
         // rather than reseting the city:
 
         if (cityName === 'current') {
+            // clearing any old error so the page isnt stuck on it while the gps is asked again:
+            setError('')
             setLocation(null)
             // let it trigger the browser location again
             setLocationRequested(false)
@@ -273,33 +285,55 @@ function Home(){
                 setUserRealLocation(coords)
             },
             () => {
-                alert('Please allow location access!')
-
+                // toast instead of alert, an alert box blocks the whole page:
+                showToast('Please allow location access to use where you are.', 'error')
             }
             )
             return
         }
 
+        // an empty search would just ask the map service for nothing, so i stop it here:
+        const cleanName = (cityName || '').trim()
+        if(!cleanName){
+            showToast('Type a city name first.', 'error')
+            return
+        }
+
         try {
-            // fetch the data for cities
+            // fetch the data for cities, encodeURIComponent is here so names with spaces or & in them dont break the url:
             const res = await fetch(
-            `https://nominatim.openstreetmap.org/search?q=${cityName}&format=json&limit=1`
+            `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(cleanName)}&format=json&limit=1`
             )
             const data = await res.json()
             // now get that restaurant data and filter it to fit
             if(data.length === 0){
-                alert('City not found!')
+                showToast('City not found, check the spelling and try again.', 'error')
                 return
             }
 
+            // a new city means any old error on the page is out of date:
+            setError('')
             // parsing the data to setLocation:
             setLocation({ lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) })
             // close the modal:
             setIsModalOpen(false)
 
         } catch(err) {
+            // before this it failed with nothing on the screen at all:
             console.log('Error:', err)
-            setSearchLoading(false)
+            showToast("Couldn't search for that city. Check your connection and try again.", 'error')
+        }
+    }
+
+    // try again button on the error card, only redoes the bit that failed:
+    const handleRetry = () => {
+        setError('')
+        if(!location){
+            // the gps is what failed so ask for it again and show the loading cards:
+            setLoading(true)
+            setGeoAttempt(n => n + 1)
+        } else {
+            setSearchAttempt(n => n + 1)
         }
     }
 
@@ -316,8 +350,6 @@ function Home(){
             <LoadingState message="Getting your location…" />
         </div>
     )
-    if(error) return <p className="msg-error" style={{ padding: '40px', textAlign: 'center' }}>{error}</p>
-
 
     return (
     <div className="page-container">
@@ -333,6 +365,21 @@ function Home(){
         {/* onOpenCity is here so the "search a different city" link opens the same modal as the results page: */}
         {!location && !locationRequested ? (
             <LocationPrompt onStart={() => setLocationRequested(true)} onOpenCity={() => setIsModalOpen(true)} onCitySelect={handleCitySelect} />
+
+        ) : error ? (
+            // the error used to replace the whole page with no way out, now there are two buttons, retry or pick a city:
+            <div className="home-empty" role="alert">
+                <span className="home-empty__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                </span>
+                <p className="msg-error">{error}</p>
+                <div className="home-empty__actions">
+                    <button className="btn-primary" onClick={handleRetry}>Try again</button>
+                    <button className="btn-ghost" onClick={() => setIsModalOpen(true)}>Search a city instead</button>
+                </div>
+            </div>
 
         ) : searchLoading ? (
             <LoadingState message="Searching for halal restaurants…" />

@@ -677,6 +677,15 @@
   height: 24px;
 }
 
+/* the two buttons on the error card, they wrap on small phones: */
+.home-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
 /* ── big screens ────────────────────────────────────── */
 
 /* on wide screens i give the cards three columns so the page doesnt feel empty on the sides: */

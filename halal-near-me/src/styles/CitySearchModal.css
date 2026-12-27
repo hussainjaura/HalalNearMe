@@ -98,6 +98,10 @@
 .modal-location-row__icon {
   font-size: 18px;
   flex-shrink: 0;
+  /* the pin is an svg now so it needs flex to sit in the middle and the green colour: */
+  display: flex;
+  align-items: center;
+  color: var(--accent);
 }
 
 /* this text should feel like a link/action: */

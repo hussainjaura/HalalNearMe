@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import Home from './Home'
@@ -80,7 +80,7 @@ describe('Home page: city search', () => {
 
         expect(await screen.findByText('Near Kebab House')).toBeInTheDocument()
         const [geocode] = api.callsTo('GET', 'nominatim')
-        expect(geocode.url).toContain('q=London UK')
+        expect(geocode.url).toContain('q=London%20UK')
         // the restaurant search uses the coordinates nominatim gave back:
         const [search] = api.callsTo('GET', '/api/restaurants')
         expect(search.url).toContain('lat=51.5')
@@ -90,11 +90,11 @@ describe('Home page: city search', () => {
     it('tells the user when a city is not found and stays on the landing page', async () => {
         mockApi({ cityResults: [] })
         setGeolocation()
-        const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {})
         renderWithApp(<Home />)
         await userEvent.click(screen.getByRole('button', { name: 'search halal restaurants in Dubai' }))
 
-        await waitFor(() => expect(alertSpy).toHaveBeenCalledWith('City not found!'))
+        // it is a toast now, not a blocking alert box:
+        expect(await screen.findByText('City not found, check the spelling and try again.')).toBeInTheDocument()
         expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Find halal food near you.')
     })
 
