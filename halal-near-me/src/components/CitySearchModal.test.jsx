@@ -57,4 +57,43 @@ describe('CitySearchModal', () => {
         expect(onClose).toHaveBeenCalledTimes(1)
         expect(onCitySelect).not.toHaveBeenCalled()
     })
+
+    it('is labelled as a dialog so screen readers know what it is', () => {
+        setup()
+        expect(screen.getByRole('dialog', { name: 'Search a city' })).toBeInTheDocument()
+    })
+
+    it('pressing escape closes it', async () => {
+        const { onClose } = setup()
+        await userEvent.keyboard('{Escape}')
+        expect(onClose).toHaveBeenCalledTimes(1)
+    })
+
+    it('clicking the dark area closes it but clicking inside does not', async () => {
+        const { onClose } = setup()
+        await userEvent.click(screen.getByRole('dialog'))
+        expect(onClose).not.toHaveBeenCalled()
+        await userEvent.click(screen.getByRole('dialog').parentElement)
+        expect(onClose).toHaveBeenCalledTimes(1)
+    })
+
+    it('an empty search does nothing and keeps the modal open', async () => {
+        const { onCitySelect, onClose } = setup()
+        await userEvent.click(screen.getByRole('button', { name: 'Search' }))
+        await userEvent.type(screen.getByPlaceholderText('Type a city...'), '{Enter}')
+        expect(onCitySelect).not.toHaveBeenCalled()
+        expect(onClose).not.toHaveBeenCalled()
+    })
+
+    it('a search of only spaces does nothing either', async () => {
+        const { onCitySelect } = setup()
+        await userEvent.type(screen.getByPlaceholderText('Type a city...'), '   ')
+        await userEvent.click(screen.getByRole('button', { name: 'Search' }))
+        expect(onCitySelect).not.toHaveBeenCalled()
+    })
+
+    it('has no emoji left in it, the icons are svgs', () => {
+        setup()
+        expect(screen.getByRole('dialog').textContent).not.toMatch(/[\u{1F300}-\u{1FAFF}\u2715]/u)
+    })
 })

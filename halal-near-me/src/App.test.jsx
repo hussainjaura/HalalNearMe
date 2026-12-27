@@ -131,3 +131,21 @@ describe('App: signed in', () => {
         expect(window.location.pathname).toBe('/saved')
     })
 })
+
+describe('App: signed in users and the auth pages', () => {
+
+    it('the sign in page sends a signed in user home', () => {
+        signIn()
+        mockApi()
+        renderAt('/signin')
+        expect(window.location.pathname).toBe('/')
+    })
+
+    it('the sign up page sends a signed in user home', () => {
+        signIn()
+        mockApi()
+        renderAt('/signup')
+        expect(window.location.pathname).toBe('/')
+    })
+})
+

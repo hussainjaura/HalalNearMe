@@ -188,3 +188,65 @@ describe('AppContext saved location', () => {
         expect(sessionStorage.getItem('userLocation')).toBeNull()
     })
 })
+
+describe('AppContext keep me signed in', () => {
+
+    // small probe with a button for each way of logging in:
+    function LoginProbe() {
+        const { isAuthenticated, login, logout } = useApp()
+        return (
+            <div>
+                <p data-testid="auth">{isAuthenticated ? 'signed-in' : 'signed-out'}</p>
+                <button onClick={() => login({ fullName: 'Aisha Khan' }, 'tok-a', true)}>keep</button>
+                <button onClick={() => login({ fullName: 'Aisha Khan' }, 'tok-b', false)}>session only</button>
+                <button onClick={logout}>logout</button>
+            </div>
+        )
+    }
+
+    it('login with remember on stores in localStorage only', () => {
+        vi.stubGlobal('fetch', vi.fn(async () => reply(200, { restaurants: [] })))
+        renderWithApp(<LoginProbe />)
+        fireEvent.click(screen.getByText('keep'))
+        expect(localStorage.getItem('token')).toBe('tok-a')
+        expect(sessionStorage.getItem('token')).toBeNull()
+    })
+
+    it('login with remember off stores in sessionStorage only', () => {
+        vi.stubGlobal('fetch', vi.fn(async () => reply(200, { restaurants: [] })))
+        renderWithApp(<LoginProbe />)
+        fireEvent.click(screen.getByText('session only'))
+        expect(sessionStorage.getItem('token')).toBe('tok-b')
+        expect(sessionStorage.getItem('user')).toContain('Aisha Khan')
+        expect(localStorage.getItem('token')).toBeNull()
+    })
+
+    it('a session only login is still there after a refresh in the same tab', () => {
+        sessionStorage.setItem('token', 'tok-b')
+        sessionStorage.setItem('user', JSON.stringify({ fullName: 'Aisha Khan' }))
+        vi.stubGlobal('fetch', vi.fn(async () => reply(200, { restaurants: [] })))
+        renderWithApp(<LoginProbe />)
+        expect(screen.getByTestId('auth')).toHaveTextContent('signed-in')
+    })
+
+    it('logging in the other way clears the old login from the first store', () => {
+        vi.stubGlobal('fetch', vi.fn(async () => reply(200, { restaurants: [] })))
+        renderWithApp(<LoginProbe />)
+        fireEvent.click(screen.getByText('keep'))
+        fireEvent.click(screen.getByText('session only'))
+        expect(localStorage.getItem('token')).toBeNull()
+        expect(sessionStorage.getItem('token')).toBe('tok-b')
+    })
+
+    it('logout clears both stores', () => {
+        sessionStorage.setItem('token', 'x')
+        localStorage.setItem('token', 'y')
+        vi.stubGlobal('fetch', vi.fn(async () => reply(200, { restaurants: [] })))
+        renderWithApp(<LoginProbe />)
+        fireEvent.click(screen.getByText('logout'))
+        expect(localStorage.getItem('token')).toBeNull()
+        expect(sessionStorage.getItem('token')).toBeNull()
+        expect(screen.getByTestId('auth')).toHaveTextContent('signed-out')
+    })
+})
+

@@ -319,3 +319,117 @@ describe('Home page: saving restaurants', () => {
         expect(screen.getByRole('button', { name: 'Unsave restaurant' })).toBeInTheDocument()
     })
 })
+
+// a geolocation that is denied until the test flips allow to true:
+function flipGeolocation() {
+    const control = { allow: false }
+    const getCurrentPosition = (ok, fail) => {
+        if (control.allow) ok({ coords: { latitude: 53.8, longitude: -1.55 } })
+        else fail({ code: 1 })
+    }
+    Object.defineProperty(navigator, 'geolocation', { value: { getCurrentPosition }, configurable: true })
+    return control
+}
+
+describe('Home page: errors are not a dead end', () => {
+
+    it('denied location shows try again and search a city instead', async () => {
+        mockApi()
+        flipGeolocation()
+        renderWithApp(<Home />)
+        await userEvent.click(screen.getByRole('button', { name: /^Find halal near me/ }))
+        expect(await screen.findByText('Please allow location access!')).toBeInTheDocument()
+        expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument()
+        expect(screen.getByRole('button', { name: 'Search a city instead' })).toBeInTheDocument()
+    })
+
+    it('try again asks for the location a second time and shows the results when it works', async () => {
+        mockApi()
+        const geo = flipGeolocation()
+        renderWithApp(<Home />)
+        await userEvent.click(screen.getByRole('button', { name: /^Find halal near me/ }))
+        await screen.findByText('Please allow location access!')
+
+        geo.allow = true
+        await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
+        expect(await screen.findByText('Near Kebab House')).toBeInTheDocument()
+        expect(screen.queryByText('Please allow location access!')).not.toBeInTheDocument()
+    })
+
+    it('try again after the search was down searches again with the same place', async () => {
+        const api = mockApi({ searchStatus: 500 })
+        setGeolocation()
+        renderWithApp(<Home />)
+        await userEvent.click(screen.getByRole('button', { name: /^Find halal near me/ }))
+        await screen.findByText('Restaurant search is temporarily unavailable!')
+
+        api.state.searchStatus = 200
+        await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
+        expect(await screen.findByText('Near Kebab House')).toBeInTheDocument()
+        expect(api.callsTo('GET', '/api/restaurants')).toHaveLength(2)
+    })
+
+    it('search a city instead gets you out of the error', async () => {
+        const api = mockApi({ searchStatus: 500 })
+        setGeolocation()
+        renderWithApp(<Home />)
+        await userEvent.click(screen.getByRole('button', { name: /^Find halal near me/ }))
+        await screen.findByText('Restaurant search is temporarily unavailable!')
+
+        api.state.searchStatus = 200
+        await userEvent.click(screen.getByRole('button', { name: 'Search a city instead' }))
+        await userEvent.click(screen.getByRole('button', { name: 'Leeds' }))
+        expect(await screen.findByText('Near Kebab House')).toBeInTheDocument()
+        expect(screen.queryByText('Restaurant search is temporarily unavailable!')).not.toBeInTheDocument()
+    })
+})
+
+describe('Home page: city search edge cases', () => {
+
+    it('an empty city search does not call the map service and the modal stays', async () => {
+        const api = mockApi()
+        setGeolocation()
+        renderWithApp(<Home />)
+        await startSearch()
+        await userEvent.click(screen.getByRole('button', { name: 'Search a different city' }))
+        await userEvent.click(screen.getByRole('button', { name: 'Search' }))
+        expect(api.callsTo('GET', 'nominatim')).toHaveLength(0)
+        expect(screen.getByRole('dialog')).toBeInTheDocument()
+    })
+
+    it('a city lookup that fails tells the user instead of doing nothing', async () => {
+        const api = mockApi()
+        setGeolocation()
+        renderWithApp(<Home />)
+        await startSearch()
+
+        api.state.networkDown = true
+        await userEvent.click(screen.getByRole('button', { name: 'Search a different city' }))
+        await userEvent.click(screen.getByRole('button', { name: 'Leeds' }))
+        expect(await screen.findByText(/Couldn't search for that city/)).toBeInTheDocument()
+    })
+
+    it('a city with a space in it is encoded in the url', async () => {
+        const api = mockApi()
+        setGeolocation()
+        renderWithApp(<Home />)
+        await startSearch()
+        await userEvent.click(screen.getByRole('button', { name: 'Search a different city' }))
+        await userEvent.type(screen.getByPlaceholderText('Type a city...'), 'Milton Keynes & Co')
+        await userEvent.click(screen.getByRole('button', { name: 'Search' }))
+        const [geocode] = api.callsTo('GET', 'nominatim')
+        expect(geocode.url).toContain('q=Milton%20Keynes%20%26%20Co')
+    })
+
+    it('using the current location when it is denied shows a toast, not an alert box', async () => {
+        mockApi()
+        setGeolocation()
+        renderWithApp(<Home />)
+        await startSearch()
+        setGeolocation('denied')
+        await userEvent.click(screen.getByRole('button', { name: 'Search a different city' }))
+        await userEvent.click(screen.getByText('Use my current location'))
+        expect(await screen.findByText('Please allow location access to use where you are.')).toBeInTheDocument()
+    })
+})
+
