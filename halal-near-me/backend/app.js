@@ -29,8 +29,6 @@ app.get('/api/restaurants', async (req, res) => {
     const { lat, lng } = req.query
     // lat and lng come from React!
 
-    // check key is being read!
-    console.log('API Key being used:', process.env.FOURSQUARE_API_KEY)
     try {
         const response = await fetch(
             `https://places-api.foursquare.com/places/search?query=halal+food&ll=${lat},${lng}&radius=5000&limit=20`,
