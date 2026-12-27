@@ -165,14 +165,21 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
-  box-shadow: var(--shadow-lg);
+  /* the shadow is only on when it is open, before it was always on so a grey strip showed down the right edge of every page: */
+  box-shadow: none;
   /* hidden off screen to the right by default: */
   transform: translateX(100%);
-  transition: transform var(--transition-slow);
+  /* visibility is here so the closed drawer cant be tabbed into either, it waits until the slide finishes before hiding: */
+  visibility: hidden;
+  transition: transform var(--transition-slow), visibility 0s linear var(--transition-slow), box-shadow var(--transition-slow);
 }
 
 .navbar__drawer--open {
   transform: translateX(0);
+  visibility: visible;
+  box-shadow: var(--shadow-lg);
+  /* no delay on the way in, otherwise it would slide in while still invisible: */
+  transition: transform var(--transition-slow), visibility 0s, box-shadow var(--transition-slow);
 }
 
 /* links inside the mobile drawer: */
